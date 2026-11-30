@@ -16,7 +16,7 @@ describe("Markdown preview", () => {
     expect(model.content?.[1]?.type).toBe("heading");
     expect(JSON.stringify(model)).toContain("https://example.org/guide");
   });
-  it("keeps block and nested inline HTML inert while formatting nearby Markdown", () => {
+  it("keeps unsafe block and inline HTML inert while formatting nearby Markdown", () => {
     const model = preview(
       '# Notes\n\n<script>alert("run")</script>\n\nA **bold** word with <img src="https://example.org/private.png">.\n\n> A <em>literal</em> tag\n\n| Tag | Value |\n| --- | --- |\n| <iframe src="https://example.org"> | **bold** |'
     );
@@ -29,7 +29,9 @@ describe("Markdown preview", () => {
     expect(serialized).toContain('"type":"bold"');
     expect(serialized).toContain("<img src=");
     expect(serialized).toContain("<iframe src=");
-    expect(serialized).toContain("<em>");
+    // Allowed tags become sanitized elements; see quill.html.unit.test.ts.
+    expect(serialized).toContain('"tag":"em"');
+    expect(serialized).toContain('"type":"htmlMedia"');
     expect(serialized).not.toContain('"type":"image"');
     expect(serialized).not.toContain('"type":"italic"');
   });

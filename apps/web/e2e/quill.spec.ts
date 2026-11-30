@@ -1514,3 +1514,85 @@ test("opens a Mermaid diagram in a zoom view that zooms with the wheel and close
   await expect(dialog).toHaveCount(0);
   await expect(figure).toBeFocused();
 });
+
+test("opens details dropdowns and shows allowed HTML without fetching media", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().startsWith("https://example.org")) {
+      requests.push(request.url());
+    }
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await ready(page);
+  await create(page, "Details.md");
+  await source(
+    page,
+    [
+      "## Appendix B. Inline buildspecs",
+      "",
+      "<details>",
+      "<summary>11 &mdash; BuildCommonLibrary</summary>",
+      "",
+      "```yaml",
+      "version: 0.2",
+      "```",
+      "",
+      "<details>",
+      "<summary>Nested step</summary>",
+      "",
+      "```mermaid",
+      "graph TD",
+      "  A[Start] --> B[Finish]",
+      "```",
+      "",
+      "</details>",
+      "",
+      "</details>",
+      "",
+      "<details open>",
+      "<summary>12 &mdash; RegisterArtifact</summary>",
+      "",
+      "Already **open**.",
+      "",
+      "</details>",
+      "",
+      'Press <kbd>Ctrl</kbd> + <kbd>C</kbd>. <img src="https://example.org/private.png"> <script>alert(1)</script>',
+    ].join("\n")
+  );
+  await page.getByRole("radio", { name: "Read", exact: true }).click();
+  const reader = page.getByRole("article", { name: "Read", exact: true });
+  const summary = reader.locator("summary", {
+    hasText: "11 \u2014 BuildCommonLibrary",
+  });
+  await expect(summary).toBeVisible();
+  const yaml = reader.getByText("version: 0.2", { exact: true });
+  await expect(yaml).toBeHidden();
+  await expect(reader.getByText("Already open.")).toBeVisible();
+
+  await summary.click();
+  await expect(yaml).toBeVisible();
+  const nested = reader.locator("summary", { hasText: "Nested step" });
+  await expect(nested).toBeVisible();
+  const figure = reader.getByRole("button", { name: /mermaid: graph TD/u });
+  await expect(figure).toBeHidden();
+  await nested.press("Enter");
+  await expect(figure).toBeVisible({ timeout: 15_000 });
+  await figure.click();
+  const dialog = page.getByRole("dialog", { name: "Figure", exact: true });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+
+  await summary.click();
+  await expect(yaml).toBeHidden();
+  await expect(reader.locator("kbd")).toHaveText(["Ctrl", "C"]);
+  await expect(reader.getByText("<script>", { exact: true })).toBeVisible();
+  await expect(reader.locator("script")).toHaveCount(0);
+  await expect(
+    reader.getByText("Image reference (not fetched)", { exact: false })
+  ).toBeVisible();
+  expect(requests).toEqual([]);
+});
