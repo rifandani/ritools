@@ -20,6 +20,7 @@
     "dev-dist",
     "dist",
     "scripts/cleave-retry.ts",
+    "scripts/client-only-modules.ts",
     "vite.config.*",
     "playwright.config.*",
     "pwa-assets.config.*"
