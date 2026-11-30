@@ -1521,7 +1521,7 @@ test("opens details dropdowns and shows allowed HTML without fetching media", as
   test.setTimeout(60_000);
   const requests: string[] = [];
   page.on("request", (request) => {
-    if (request.url().startsWith("https://example.org")) {
+    if (new URL(request.url()).hostname === "example.org") {
       requests.push(request.url());
     }
   });
