@@ -360,6 +360,7 @@ export default {
   quillLoadFailed:
     "This capability could not load. Retry when a connection is available. Your source is retained.",
   quillImageReference: "Image reference (not fetched)",
+  quillMediaReference: "Media reference (not fetched)",
   quillResizePanes: "Resize the source and preview panes",
   quillZoomOpen: "Click to zoom",
   quillZoomTitle: "Figure",

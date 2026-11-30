@@ -6,6 +6,7 @@ import { Effect } from "effect";
 import type { Compatibility } from "./quill";
 import { alignmentOpening } from "./quill.alignment";
 import { extensions } from "./quill.extensions";
+import { structureHtml } from "./quill.html";
 
 const sourceBlock = (source: string, language = "markdown"): JSONContent => ({
   type: "codeBlock",
@@ -21,7 +22,11 @@ const manager = new MarkdownManager({
 const literalHtmlBlock = Extension.create({
   name: "literalHtmlBlock",
   markdownTokenName: "html",
-  parseMarkdown: (token) => sourceBlock(token.raw ?? ""),
+  // The html flag lets the preview find raw HTML; editing ignores it.
+  parseMarkdown: (token) => ({
+    ...sourceBlock(token.raw ?? ""),
+    attrs: { language: "markdown", html: true },
+  }),
 });
 const literalHtmlInline = Extension.create({
   name: "literalHtmlInline",
@@ -38,7 +43,7 @@ const literalHtmlInline = Extension.create({
   parseMarkdown: (token) => ({
     type: "text",
     text: token.raw,
-    marks: [{ type: "code" }],
+    marks: [{ type: "code", attrs: { html: true } }],
   }),
 });
 manager.registerExtension(literalHtmlBlock);
@@ -52,7 +57,7 @@ export const preview = (source: string): JSONContent => {
     const text = source.replace(/^\uFEFF/u, "");
     const frontmatter =
       /^---\r?\n(?:[\s\S]*?\r?\n)?(?:---|\.\.\.)(?:\r?\n|$)/u.exec(text)?.[0];
-    const model = parse(text.slice(frontmatter?.length ?? 0));
+    const model = structureHtml(parse(text.slice(frontmatter?.length ?? 0)));
     return frontmatter
       ? {
           ...model,

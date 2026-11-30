@@ -20,6 +20,7 @@ import { Button } from "@/core/components/ui/button";
 import { useTranslation } from "@/features/i18n/use-translation";
 
 import { quillAtoms } from "../quill.atoms";
+import { elementAttributes, htmlElements, htmlVoids } from "../quill.html";
 import { headingIds, isDocumentLink, isExternalLink } from "../quill.links";
 import { figureKey } from "../quill.render";
 import type { RenderedDocument } from "../quill.render";
@@ -341,6 +342,102 @@ const renderTextNode = (
   return null;
 };
 
+const htmlProps = (item: JSONContent) => {
+  const attributes = elementAttributes(item);
+  const number = (name: string) =>
+    attributes[name] === undefined ? undefined : Number(attributes[name]);
+  return {
+    dir: attributes.dir,
+    lang: attributes.lang,
+    title: attributes.title,
+    dateTime: attributes.datetime,
+    open: attributes.open === undefined ? undefined : true,
+    reversed: attributes.reversed === undefined ? undefined : true,
+    start: number("start"),
+    colSpan: number("colspan"),
+    rowSpan: number("rowspan"),
+    style: attributes.align
+      ? ({ textAlign: attributes.align } as const)
+      : undefined,
+  };
+};
+
+const renderHtmlLink = (
+  href: string,
+  key: string,
+  children: ReactNode,
+  t: Translate,
+  onFollow: (href: string) => void
+) => {
+  if (isExternalLink(href)) {
+    return (
+      <a
+        href={href}
+        key={key}
+        rel="noopener noreferrer"
+        target="_blank"
+        title={t("quillExternalLink")}
+      >
+        {children}
+      </a>
+    );
+  }
+  if (href && isDocumentLink(href)) {
+    return (
+      <button
+        className="text-primary-ink cursor-pointer underline underline-offset-4"
+        key={key}
+        onClick={() => onFollow(href)}
+        type="button"
+      >
+        {children}
+      </button>
+    );
+  }
+  return <span key={key}>{children}</span>;
+};
+
+/** Renders only allowed tags and attributes from the preview model. */
+const renderHtmlNode = (
+  item: JSONContent,
+  key: string,
+  children: ReactNode,
+  t: Translate,
+  onFollow: (href: string) => void
+): ReactNode | null => {
+  const tag = String(item.attrs?.tag ?? "");
+  if (item.type === "htmlMedia") {
+    return (
+      <span
+        className="border-rule inline-block border-2 border-dashed p-3"
+        key={key}
+      >
+        {t(tag === "img" ? "quillImageReference" : "quillMediaReference")}:{" "}
+        <code>{String(item.attrs?.raw ?? "")}</code>
+      </span>
+    );
+  }
+  if (item.type !== "htmlElement" || !htmlElements.has(tag)) {
+    return null;
+  }
+  if (tag === "a") {
+    const { href = "" } = elementAttributes(item);
+    return renderHtmlLink(href, key, children, t, onFollow);
+  }
+  const element = createElement(
+    tag,
+    { key, ...htmlProps(item) },
+    htmlVoids.has(tag) ? undefined : children
+  );
+  return tag === "table" ? (
+    <div className="overflow-x-auto" key={key}>
+      {element}
+    </div>
+  ) : (
+    element
+  );
+};
+
 // oxlint-disable-next-line eslint/complexity -- This dispatches each supported Markdown node to its renderer.
 export const renderQuillNode = (
   item: JSONContent,
@@ -360,6 +457,10 @@ export const renderQuillNode = (
   const text = renderTextNode(item, key, t, onFollow);
   if (text !== null) {
     return text;
+  }
+  const html = renderHtmlNode(item, key, children, t, onFollow);
+  if (html !== null) {
+    return html;
   }
   return renderStructure(item, key, children, t, headings.get(item));
 };
@@ -432,6 +533,14 @@ const QuillReader = ({
           (node) => node.id === target.fragment
         )
       : undefined;
+    // A heading in a closed dropdown opens the dropdown first.
+    for (
+      let details = heading?.closest("details");
+      details;
+      details = details.parentElement?.closest("details")
+    ) {
+      details.open = true;
+    }
     const destination = heading ?? root;
     destination.focus({ preventScroll: true });
     // Keep the page in place; only the reader owns Document Link scrolling.

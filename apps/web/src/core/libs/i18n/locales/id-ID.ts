@@ -365,6 +365,7 @@ export default {
   quillLoadFailed:
     "Fitur ini gagal dimuat. Coba lagi saat terhubung. Sumber Anda tetap disimpan.",
   quillImageReference: "Referensi gambar (tidak diambil)",
+  quillMediaReference: "Referensi media (tidak diambil)",
   quillResizePanes: "Ubah ukuran panel sumber dan pratinjau",
   quillZoomOpen: "Klik untuk memperbesar",
   quillZoomTitle: "Gambar",

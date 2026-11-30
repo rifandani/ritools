@@ -24,7 +24,26 @@ In Split view, a border separates the source and the reader. Drag the border, or
 
 Click a rendered block figure (a Mermaid diagram or block math) to open it in the zoom view. The scroll wheel or a trackpad pinch zooms at the pointer, from 50% to 800% of the fitted size. Drag or use the arrow keys to move a zoomed figure. The buttons zoom in, zoom out, and fit the figure; `+`, `-`, and `0` do the same. Type a percent in the zoom level field and press Enter, or move the focus, to go to that level; the view keeps it between 50% and 800%. Escape in the field cancels a typed value. A double-click zooms in or fits. Escape, the close button, or a click outside the panel closes the view. The zoom view shows the Mermaid SVG, so lines and labels stay sharp at all levels.
 
-Split and Read render supported Markdown even when the document cannot safely round-trip through visual editing. Frontmatter and block HTML remain code blocks; inline HTML remains literal code. A parse failure keeps the full source visible. Preview models never replace the saved source or the Import Original.
+Split and Read render supported Markdown even when the document cannot safely round-trip through visual editing. Frontmatter remains a code block. A parse failure keeps the full source visible. Preview models never replace the saved source or the Import Original.
+
+### HTML in the reader
+
+Split and Read show a GitHub-like set of HTML elements. `quill.html.ts` owns the allowlist. It turns raw HTML in the preview model into `htmlElement` nodes, and the reader creates each element with React. The reader never sets HTML as a string, so the browser does not parse the source.
+
+| Kind | Elements |
+| --- | --- |
+| Dropdowns | `details`, `summary` |
+| Text | `a`, `abbr`, `b`, `bdi`, `bdo`, `br`, `cite`, `code`, `del`, `dfn`, `em`, `i`, `ins`, `kbd`, `mark`, `q`, `s`, `samp`, `small`, `span`, `strike`, `strong`, `sub`, `sup`, `time`, `tt`, `u`, `var`, `wbr` |
+| Blocks | `blockquote`, `div`, `figcaption`, `figure`, `h1`–`h6`, `hr`, `p`, `pre` |
+| Lists | `ol`, `ul`, `li`, `dl`, `dt`, `dd` |
+| Tables | `table`, `caption`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td` |
+| Ruby | `ruby`, `rt`, `rp` |
+
+Only these attributes stay: `align` (left, center, right, justify), `dir` (ltr, rtl, auto), `lang`, and `title` on all elements; `open` on `details`; `colspan` and `rowspan` on `td` and `th`; `start` and `reversed` on `ol`; `datetime` on `time`; and `href` on `a`. An `href` must be an `http:`, `https:`, or `mailto:` link, or a Document Link. The reader opens it like a Markdown link. Other links show only their text. Entities are decoded before a check. Quill removes all other attributes, such as `style`, `class`, `id`, `src`, and event handlers.
+
+A `details` element is closed until a click on its `summary`, or until it has the `open` attribute. Markdown between the opening and closing tags renders as Markdown when blank lines separate it from the tags, as on GitHub. Dropdowns can nest. A Document Link to a heading in a closed dropdown opens the dropdown. Figures in a dropdown open in the zoom view. Unclosed elements close at the end of their container. A closing tag without an opening tag stays literal code.
+
+`img`, `picture`, `source`, `video`, `audio`, and `track` show an inert reference with the tag source. They never make a request. All other tags, such as `script`, `style`, `iframe`, `object`, `embed`, `form`, `input`, and `svg`, stay literal code. HTML comments are not shown. HTML in a code block or code span stays code. Visual editing still treats all HTML as protected content, and Markdown export keeps the source text.
 
 Images are inert references. External links require a click. Relative Markdown links resolve against Library paths; rename and move do not rewrite them. KaTeX disables trust commands. Mermaid syntax renders locally with Pele in a dedicated Worker. Pele supports all Mermaid diagram types; it escapes labels and filters links, images, and styles. The Worker turns off links and images, refuses document configuration, and refuses active SVG output. Rendering has a 30000-character, 200-line, 200-edge work budget and a four-second rendering deadline. The parent terminates a stalled Worker. Failed figures keep their labeled source.
 

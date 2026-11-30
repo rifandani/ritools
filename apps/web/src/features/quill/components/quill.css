@@ -31,7 +31,9 @@
 .quill-prose h1,
 .quill-prose h2,
 .quill-prose h3,
-.quill-prose h4 {
+.quill-prose h4,
+.quill-prose h5,
+.quill-prose h6 {
   font-weight: 800;
   line-height: 1.25;
   margin-top: 1.75rem;
@@ -118,6 +120,74 @@
 }
 .quill-prose figure {
   margin-block: 1.5rem;
+}
+/* Allowed HTML elements from the document source. */
+.quill-prose details {
+  margin-block: 0.6rem;
+}
+.quill-prose details[open] {
+  padding-bottom: 0.25rem;
+}
+.quill-prose summary {
+  display: list-item;
+  cursor: pointer;
+  width: fit-content;
+  max-width: 100%;
+}
+.quill-prose summary:hover {
+  color: var(--primary-ink);
+}
+.quill-prose summary:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.quill-prose details > :not(summary) {
+  margin-inline-start: 1rem;
+}
+.quill-prose kbd {
+  display: inline-block;
+  padding: 0 0.35em;
+  border: 2px solid var(--rule);
+  border-bottom-width: 3px;
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  line-height: 1.5;
+}
+.quill-prose mark {
+  background: color-mix(in oklab, #facc15 45%, transparent);
+  color: inherit;
+}
+.quill-prose ins {
+  text-decoration: underline;
+}
+.quill-prose del,
+.quill-prose s,
+.quill-prose strike {
+  text-decoration: line-through;
+}
+.quill-prose dl {
+  margin-block: 0.8rem;
+}
+.quill-prose dt {
+  font-weight: 700;
+}
+.quill-prose dd {
+  margin-inline-start: 1.5rem;
+}
+.quill-prose q {
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+.quill-prose q::before {
+  content: open-quote;
+}
+.quill-prose q::after {
+  content: close-quote;
+}
+.quill-prose caption {
+  padding-block: 0.5rem;
+  color: var(--muted-fg);
+  font-size: 0.875rem;
 }
 .quill-zoom-trigger {
   display: inline-block;

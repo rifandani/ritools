@@ -206,3 +206,60 @@ it("opens a block figure in the zoom view and keeps inline math inline", () => {
   expect(markup.match(/quill-zoom-trigger/gu)).toHaveLength(1);
   expect(markup.match(/src="\/math.png"/gu)).toHaveLength(2);
 });
+
+it("renders allowed HTML as native elements and keeps media inert", async () => {
+  const { preview } = await import("../quill.markdown");
+  const follow = vi.fn();
+  const blockedHref = ["java", "script:alert(1)"].join("");
+  const model = preview(
+    [
+      "<details open>",
+      "<summary>Build <kbd>11</kbd></summary>",
+      "",
+      "```mermaid",
+      "graph TD",
+      "```",
+      "",
+      "</details>",
+      "",
+      '<p align="center" onclick="x()">H<sub>2</sub>O<br>x<sup>2</sup> <mark>m</mark></p>',
+      "",
+      '<table><tr><td colspan="2" style="color:red">Cell</td></tr></table>',
+      "",
+      `<a href="https://example.org">out</a> <a href="guide.md">in</a> <a href="${blockedHref}">bad</a>`,
+      "",
+      '<img src="https://example.org/a.png"> <video src="https://example.org/a.mp4"></video> <hr>',
+    ].join("\n")
+  );
+  const figures = new Map<string, Figure>([
+    [
+      figureKey("mermaid", "graph TD"),
+      { kind: "mermaid", source: "graph TD", url: "/figure.svg", error: false },
+    ],
+  ]);
+  const markup = renderToStaticMarkup(
+    createElement(
+      Fragment,
+      null,
+      renderQuillNode(model, "root", figures, (key) => key, follow)
+    )
+  );
+
+  expect(markup).toContain('<details open="">');
+  expect(markup).toContain("<summary>Build <kbd>11</kbd></summary>");
+  expect(markup).toContain('class="quill-zoom-trigger"');
+  expect(markup).toContain(
+    '<p style="text-align:center">H<sub>2</sub>O<br/>x<sup>2</sup> <mark>m</mark></p>'
+  );
+  expect(markup).toContain('<tbody><tr><td colSpan="2">Cell</td></tr></tbody>');
+  expect(markup).toContain(
+    'href="https://example.org" rel="noopener noreferrer"'
+  );
+  expect(markup).toContain(">in</button>");
+  expect(markup).toContain("<span>bad</span>");
+  expect(markup).not.toContain(blockedHref);
+  expect(markup).not.toMatch(/onclick|style="color|<img src="https|<video/u);
+  expect(markup).toContain("quillImageReference");
+  expect(markup).toContain("quillMediaReference");
+  expect(markup).toContain("<hr/>");
+});
