@@ -1,13 +1,5 @@
 # @workspace/web
 
-## Vercel deployments
-
-Hobby teams get 10 GB of Deployment Storage, so each deployment is kept small:
-
-- Vercel builds skip Nitro's precompressed `.gz` copies (`compressPublicAssets` in `vite.config.ts`). Vercel's CDN compresses responses itself.
-- `scripts/client-only-modules.ts` keeps browser-only modules (Cleave's diff renderer and Shiki grammars, Folio's EmbedPDF viewer) out of the Vercel Function. They load through dynamic `import()` in event handlers, so the server never runs them.
-- `vercel.json` sets an Ignored Build Step, `scripts/vercel-ignore-build.sh`. Production always builds. A preview skips the build only when nothing under `apps/web`, `packages`, the root `package.json`, `bun.lock`, `bunfig.toml` or `tsconfig.json` changed since the branch's last deployed commit (`VERCEL_GIT_PREVIOUS_SHA`). Docs, ADRs, CI and agent config changes alone skip it. If that commit is unknown, it builds.
-
 ## Maintenance
 
 - /improve-codebase-architecture
