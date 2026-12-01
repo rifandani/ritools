@@ -13,6 +13,7 @@ import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 import { cleaveRetry } from "./scripts/cleave-retry.ts";
+import { clientOnlyModules } from "./scripts/client-only-modules.ts";
 
 const analyzeBuild = process.env.ANALYZE === "true";
 
@@ -68,13 +69,18 @@ export default defineConfig({
   envPrefix: ["VITE_", "PORTLESS_"],
   plugins: [
     cleaveRetry(),
+    clientOnlyModules(),
     tanstackDevtools(),
     tailwindcss(),
     tanstackStart(),
     nitro({
       // Keep gzip for standalone servers. Brotli at its default quality makes
-      // large WASM assets slow to build; Vercel's CDN compresses them itself.
-      compressPublicAssets: { gzip: true, brotli: false },
+      // large WASM assets slow to build. Vercel's CDN compresses responses
+      // itself and never serves the `.gz` copies, which only add Deployment
+      // Storage, so Vercel builds skip them.
+      compressPublicAssets: process.env.VERCEL
+        ? false
+        : { gzip: true, brotli: false },
       // This Nitro version auto-detects at most Node 24; the project uses 26.
       vercel: {
         functions: { runtime: "nodejs26.x" },

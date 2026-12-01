@@ -13,6 +13,7 @@
     "vite.config.*",
     "playwright.config.*",
     "pwa-assets.config.*",
-    "scripts/cleave-retry.ts"
+    "scripts/cleave-retry.ts",
+    "scripts/client-only-modules.ts"
   ]
 }
