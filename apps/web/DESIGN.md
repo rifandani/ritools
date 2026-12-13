@@ -1,6 +1,22 @@
 ---
 name: Ritools
 description: Small, local-only web tools, printed as a ransom note on paper with red and ink fields.
+angles:
+  tilt: "4deg"
+  display: "8deg"
+  slash: "16deg"
+backing:
+  control: "2px"
+  poster: "4px"
+motion:
+  cursor: "80ms"
+  press: "60ms"
+  release: "90ms"
+  enter: "160ms"
+  exit: "100ms"
+  wipe: "180ms"
+  success: "220ms"
+  ease-out-expo: "cubic-bezier(0.16, 1, 0.3, 1)"
 colors:
   red: "#D7001A"
   ink: "#0B0B0B"
@@ -303,7 +319,7 @@ Ritools looks like a note that a person cut from magazines and pinned to a print
 
 The system is flat and loud. It has no soft depth, no rounded corners (the round seal is the one exception), no gradients for depth, and no glass. Contrast, rule weight, and the shape of a mark carry all hierarchy and all state. A control at rest is an outline. When you press it, it fills. When it is disabled, a line strikes through it. When it has keyboard focus, a heavy bracket stands on each side. You can read each state by shape, not only by color.
 
-The density is high but strict. Showcases sit in equal cells on shared 2px rules. Numbers always use one numerals face in fixed columns. Only two diagonal angles occur in drawn shapes: a small tilt and a steeper slash.
+The density is high but strict. Showcases sit in equal cells on shared 2px rules. Numbers always use one numerals face in fixed columns. Display frames can use a steeper tilt than regular chips.
 
 **Key Characteristics:**
 
@@ -313,7 +329,7 @@ The density is high but strict. Showcases sit in equal cells on shared 2px rules
 - Martian Mono at 75% width for every number.
 - Zero radius, except the round seal: opt-in on an icon button, a badge, and an avatar, and always on a radio indicator. No shadows for depth. 2px rules, 3px heavy rules.
 - Printed-mark states: outline, double outline, solid fill, red foot (selected), strike-through, bracket. An invalid selection prints hollow in a doubled danger rule.
-- Two angles only in drawn shapes: tilt (4deg) and slash (16deg).
+- Use the tilt (4deg), display angle (8deg) and slash (16deg).
 - Color mode follows the OS by default. The server render is light.
 - Overlays print on the page: a flat ink scrim, a 2px rule frame, and a slam from the side they came from. Nothing blurs.
 - A toast is a printed note in the bottom-right corner, not a floating card: a 2px rule, no shadow, no blur.
@@ -441,7 +457,7 @@ An overlay separates with a field, not with blur: a flat ink scrim at 50% over t
 
 ### Named Rules
 
-**The Print Has No Lift Rule.** Nothing floats. If two surfaces must separate, use a rule or a field change, never a shadow or blur.
+**The Print Has No Lift Rule.** Separate surfaces with a rule or a field. A primary action, a heading or an overlay may have one solid 2 px backing. A poster may use 4 px. Keep the backing flat and clear of focus. Do not use shadows or blur.
 
 ## Shapes
 
@@ -449,7 +465,7 @@ All corners are square. Every Tailwind radius token resolves to 0px. The one rou
 
 Lines are hard and flat: 2px ink rules for frames, cards, popovers, and cells; 3px for the filter bar rule, the Category underline, the primary button, the focus bracket, the slider thumb frame, and the disabled strike. In dark mode and on the ink rail, rules are paper; on the red field they are white.
 
-Drawn diagonals use two angles only. **Tilt** (4deg) is a rotation: ransom chips rest at -4deg, 0, or +4deg, and a popover drops in from a -4deg tilt. **Slash** (16deg) is a lean from vertical: the slash bar on poster pages, the scissor cut on ink and red ransom chips, and the fly-in rotation of chips. The cut width is the chip height × tan(16deg) (0.2867).
+The display angle (8deg) is for accent chips and display frames. **Tilt** (4deg) is a rotation: ransom chips rest at -4deg, 0, or +4deg, and a popover drops in from a -4deg tilt. **Slash** (16deg) is a lean from vertical: the slash bar on poster pages, the scissor cut on ink and red ransom chips, and the fly-in rotation of chips. The cut width is the chip height × tan(16deg) (0.2867).
 
 Loaders keep the square: a square track with one solid run that travels its edge (`ring`), and four square blocks that light in turn (`spin`). Nothing rotates, so no third angle appears.
 
@@ -459,7 +475,7 @@ A popover and a tooltip meet their trigger with a square tab: a 12px square of t
 
 ### Named Rules
 
-**The Two Angles Rule.** A drawn diagonal is 4deg or 16deg. Icon glyphs keep their own drawing.
+**The Display Angle Rule.** Use 4° for a tilt and 16° from vertical for a slash. Use 8° only for display frames and accent chips. Burst vertices and icon paths can use other angles. Keep controls and reading text level.
 
 **The Inside Bracket Rule.** A mark that stands on the page takes the bracket 7px outside its edge. A row takes it inside its own edge (inset 0), and a card or a drop zone at the edge of a clip takes it at inset 2px, clearing its own 2px rule. The bracket is 3px with 10px arms at each side in every placement. An outside bracket on a row would cross the rows above and below; a scaled bracket at rest would widen the page scroll area.
 
@@ -681,7 +697,7 @@ The Component Catalog holds every family in `src/master-design/registry.ts`. Thi
 - **Color:** Color Picker, Color Field, Color Area, Color Slider, Color Swatch, Color Swatch Picker, Color Thumb, Color Wheel.
 - **Charts:** Chart, Area Chart, Bar Chart, Line Chart, Pie Chart, Radar Chart, Radial Bar Chart, Scatter Chart.
 
-Every family follows the shared devices in this file: printed states, the one numerals face, the two angles, and a status tone carried by its wash ink. Do not give a family its own button, field, note, or rule vocabulary.
+Every family follows the shared devices in this file: printed states, the one numerals face, the display angle limits, and a status tone carried by its wash ink. Do not give a family its own button, field, note, or rule vocabulary.
 
 ## Do's and Don'ts
 
@@ -711,7 +727,7 @@ Every family follows the shared devices in this file: printed states, the one nu
 - **Don't** fade a disabled label's hue. Use muted ink, and let the strike carry the state.
 - **Don't** round a corner, except the round seal: an icon button with `isCircle`, a radio indicator, a badge with `isCircle`, and an avatar with `isSquare={false}`.
 - **Don't** add shadows, blur, glass, or gradients for depth.
-- **Don't** draw a diagonal at any angle other than 4deg or 16deg.
+- **Don't** tilt controls, labels or reading text.
 - **Don't** use Ransom for labels, inputs, numbers, buttons, or body text.
 - **Don't** use a second numerals face, or proportional figures for numbers.
 - **Don't** load fonts from a CDN. Fonts are self-hosted and open-licensed.

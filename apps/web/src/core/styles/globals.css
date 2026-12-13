@@ -76,10 +76,8 @@
   --drop-shadow-xl: 0 0 #0000;
   --drop-shadow-2xl: 0 0 #0000;
 
-  /*
-   * The two diagonals. Every diagonal in the UI uses one of them:
-   * tilt is a rotation, slash is a lean from vertical (skewX or a cut).
-   */
+  /* Display angles apply only to the frame or an accent letter. */
+  --angle-display: 8deg;
   --angle-tilt: 4deg;
   --angle-slash: 16deg;
   /* tan(16deg): horizontal run of a slash cut per unit of height. */
@@ -89,12 +87,12 @@
 
   --animate-loader-run: loader-run 0.9s linear infinite;
   --animate-loader-blink: loader-blink 0.8s steps(1, end) infinite;
-  --animate-note-drop: note-drop 280ms var(--ease-out-expo) both;
-  --animate-note-lift: note-lift 140ms ease-in both;
-  --animate-note-slam: note-slam 340ms var(--ease-out-expo) both;
-  --animate-note-unpin: note-unpin 180ms ease-in both;
-  --animate-note-tip: note-tip 200ms var(--ease-out-expo) both;
-  --animate-note-untip: note-untip 140ms ease-in both;
+  --animate-note-drop: note-drop var(--motion-enter) var(--ease-out-expo) both;
+  --animate-note-lift: note-lift var(--motion-exit) ease-in both;
+  --animate-note-slam: note-slam var(--motion-enter) var(--ease-out-expo) both;
+  --animate-note-unpin: note-unpin var(--motion-exit) ease-in both;
+  --animate-note-tip: note-tip var(--motion-enter) var(--ease-out-expo) both;
+  --animate-note-untip: note-untip var(--motion-exit) ease-in both;
   --animate-stamp-press: stamp-press 320ms var(--ease-out-expo) 80ms both;
   --animate-rule-print: rule-print 420ms var(--ease-out-expo) 160ms both;
   --animate-num-land: num-land 220ms var(--ease-out-expo) 300ms both;
@@ -115,12 +113,10 @@
   @keyframes note-drop {
     from {
       opacity: 0;
-      clip-path: inset(0 0 100% 0);
       transform: translateY(-6px) rotate(calc(var(--angle-tilt) * -1));
     }
     to {
       opacity: 1;
-      clip-path: inset(0);
       transform: none;
     }
   }
@@ -303,6 +299,15 @@
  * own hues and never borrow the brand red.
  */
 :root {
+  --backing: 2px;
+  --backing-poster: 4px;
+  --motion-cursor: 80ms;
+  --motion-press: 60ms;
+  --motion-release: 90ms;
+  --motion-enter: 160ms;
+  --motion-exit: 100ms;
+  --motion-wipe: 180ms;
+  --motion-success: 220ms;
   --red: #d7001a;
   --ink: #0b0b0b;
   --paper: #f6f4ef;
@@ -648,11 +653,6 @@
     border: var(--mark-weight) solid var(--mark-line);
     background-color: var(--mark-rest);
     color: var(--mark-ink);
-    transition:
-      background-color 90ms ease-out,
-      color 90ms ease-out,
-      box-shadow 140ms var(--ease-out-expo),
-      translate 90ms ease-out;
   }
 
   .mark:where([data-hovered], [data-demo="hover"] *) {
@@ -796,7 +796,7 @@
       [data-demo="focus"] *
     )::after {
     opacity: 1;
-    animation: bracket-in 260ms var(--ease-out-expo);
+    animation: bracket-in var(--motion-cursor) var(--ease-out-expo);
   }
 
   @keyframes bracket-in {
@@ -861,10 +861,6 @@
     text-decoration-skip-ink: none;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-    transition:
-      box-shadow 240ms var(--ease-out-expo),
-      color 120ms ease-out,
-      text-decoration-color 120ms ease-out;
   }
 
   .ink-link:where(
@@ -908,10 +904,6 @@
     border: 2px solid var(--well-line);
     background-color: var(--control-bg, transparent);
     color: var(--fg);
-    transition:
-      border-color 90ms ease-out,
-      background-color 90ms ease-out,
-      box-shadow 140ms var(--ease-out-expo);
   }
 
   .well:where(
@@ -1170,6 +1162,7 @@
   *,
   ::before,
   ::after {
+    animation-delay: 0s !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
@@ -1270,4 +1263,39 @@
 }
 [data-chart] .recharts-surface g:focus {
   outline: none;
+}
+
+/* The backing belongs to the frame. It cannot take a click or cover focus. */
+@layer components {
+  .print-plate {
+    isolation: isolate;
+  }
+
+  .print-plate::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--plate-edge, 2px));
+    z-index: -1;
+    pointer-events: none;
+    background: var(--plate-ink, var(--rule));
+    transform: translate(var(--backing), var(--backing));
+    clip-path: polygon(
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 calc(100% - var(--backing)),
+      calc(100% - var(--backing)) calc(100% - var(--backing)),
+      calc(100% - var(--backing)) 0
+    );
+  }
+
+  @media (forced-colors: active) {
+    :is(.mark, .ink-link, .bracket, .bracket-inside):is(
+      :focus-visible,
+      [data-focus-visible]
+    ) {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
 }
