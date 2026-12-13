@@ -342,7 +342,7 @@ A print palette: one hot red, one near-black ink, warm off-white paper, and whit
 
 - **Poster Red** (#D7001A): The fill red. It is the navbar field, the solid fill of a pressed primary button, the red ransom chip, the link rule, the route stroke in the rail, the slash bar on fallback pages, text selection, and the browser theme color. White text on it is 5.4:1. Do not use it as a text color on paper.
 - **Text Red** (#B80016 light, #FF5468 dark): A separate token (`--primary-ink`) for red words and for the primary button outline text. It is 6.3:1 on paper and 5.5:1 on the dark ground. On the red ground it becomes white.
-- **Red Wash** (`--wash-red`, `rgb(215 0 26 / 0.1)` light; ink `--wash-red-ink`, #A10013): The hover fill of a primary mark and the primary badge wash. On carbon the wash deepens to `rgb(255 84 104 / 0.14)` and its ink lifts to #FF7A8A. On the red ground the wash becomes white at 16%.
+- **Red Wash** (`--wash-red`): Use this tint for a primary badge and the hover surface of a primary icon. Use wash ink for text.
 
 ### Neutral
 
@@ -409,7 +409,7 @@ A print palette: one hot red, one near-black ink, warm off-white paper, and whit
 
 ## Layout
 
-The shell prints in landmark order: a skip link first, then the app sidebar as a complementary rail, then the top bar as a `banner` (min height 64px, 16px side padding, 24px from 640px), then a real `<main id="content">`. The rail is 280px wide on the page ground, with a 2px rule on its end edge. Its header holds the logo and the `ri/tools` wordmark, or the logo alone when the rail folds to 60px. Its body holds one Tool catalog disclosure: a Group Label, then a row per Tool, the open one bold with a red station. Its foot holds the language menu and the theme toggle. The top bar holds one panel mark on the left and a slash-separated breadcrumb after it: Home, then the open Tool or page. A Tool's crumb prints in Ransom at 1.25-1.5rem; it is the page's one `h1`, so the page below starts at its work. Any other page keeps a plain crumb and its own `h1`. Below 768px the rail folds into a left sheet; the same top bar mark opens it. The banner is never inside `main`, and a Tool adds content under it, never new chrome.
+The skip link comes first. A sticky 280px sidebar holds the red brand strip, Tool and Editor groups and preferences. The compact dock is 60px wide. The page banner contains the sidebar control and breadcrumbs. A red halftone cut occupies the empty end of the banner from 1024px. Below 768px the sidebar opens as a sheet. The Tool name is the only h1. Keep the banner and the sidebar outside main.
 
 The Component Catalog is two columns from 768px: an ink rail 280px wide, pinned under the top bar to the viewport foot, and a content column. The rail's name block stays pinned at the rail's top while the Category list scrolls under it. A paper filter bar tops the content column, pinned under the top bar, with a 3px rule under it, the search field on the left, and the count on the right. Below 768px the rail folds into a menu button inside the filter bar.
 
@@ -439,7 +439,7 @@ Poster pages (404, error, empty filter) stack left-aligned: the code in the nume
 
 ### Tool Catalog surface
 
-`/` is a printer's proof sheet under the shell top bar. A page-title course holds the h1 `Free & Local` in the Poster Title voice at a larger scale (Archivo 900, 75% width, uppercase, clamp(3.5rem, 9vw, 6.5rem), line-height 0.9) and the claim at most 56ch: no account, no upload, no server storage, no paid tier, no daily caps, and the device as the only cap. A 3px rule closes the course. The sheet below is one full-width 2px frame: each Tool prints as a numbered proof with a `2.5rem` numeral column at 1024px, a ruled note band closes it, and a 2px closing rule carries "More tools are on the way." The band holds at one Tool and at ten; no column is held open for a note.
+The Tool Catalog starts with the localized promise in Archivo 900 at 75% width, sized with `clamp(2.5rem, 8.5vw, 6.5rem)`. The level title sits on an inverse plate with an 8° edge and 4px red backing. At 1152px and above, the outer 24% holds dots. Keep text clear of them. The claim follows at 56ch or less. Tools have closed frames with ink nameplates. Editors use document previews. The FAQ follows both groups. See the [Tool Catalog surface](.impeccable/surfaces/src-routes-index-tsx.md).
 
 The sheet enters once: the top rule prints from the left (420ms) on the expo ease. Reduced motion holds the composed sheet.
 
@@ -465,9 +465,9 @@ All corners are square. Every Tailwind radius token resolves to 0px. The one rou
 
 Lines are hard and flat: 2px ink rules for frames, cards, popovers, and cells; 3px for the filter bar rule, the Category underline, the primary button, the focus bracket, the slider thumb frame, and the disabled strike. In dark mode and on the ink rail, rules are paper; on the red field they are white.
 
-The display angle (8deg) is for accent chips and display frames. **Tilt** (4deg) is a rotation: ransom chips rest at -4deg, 0, or +4deg, and a popover drops in from a -4deg tilt. **Slash** (16deg) is a lean from vertical: the slash bar on poster pages, the scissor cut on ink and red ransom chips, and the fly-in rotation of chips. The cut width is the chip height × tan(16deg) (0.2867).
+The display angle (8deg) is for accent chips and display frames. **Tilt** (4deg) is a rotation: regular chips rest at -4deg, 0, or +4deg. **Slash** (16deg) is a lean from vertical: the slash bar on poster pages, the scissor cut on ink and red ransom chips, and the fly-in rotation of chips. The cut width is the chip height × tan(16deg) (0.2867).
 
-Loaders keep the square: a square track with one solid run that travels its edge (`ring`), and four square blocks that light in turn (`spin`). Nothing rotates, so no third angle appears.
+The loader uses three cut strips or a square track. Each has a static end state.
 
 A dial is a square frame, not a circle: a 2.5-unit frame in a 24-unit box, the run travelling its edge, and the figure set in the middle in the numerals face. It is an SVG icon like the loaders, so its frame is stated in units and never promoted to a rule weight.
 
@@ -481,13 +481,19 @@ A popover and a tooltip meet their trigger with a square tab: a 12px square of t
 
 ## Components
 
+The strongest contrast belongs to names, current commands and results. Keep dense values level. A short inner line marks an active well. Select values wrap. The switch thumb has a cut end. Checked labels take bold type and a rule. Keep invalid selections hollow. A command wedge follows hover. An inset outline follows keyboard focus. Selected tags add a check. Table rows keep the cell foot and add a short leading line. Card and calendar headers carry a short red cut.
+
+Use 44px touch targets. Keep inside focus marks on clipped rows. Render the final state under reduced motion. Only transform and opacity change over time. A determinate measure has a 2px endpoint. An indeterminate bar travels for three 1.6s cycles. A toast title has a 2px rule.
+
+A poster uses a red burst behind a level number on ink. The slash enters once in 180ms. Keep the explanation and recovery outside the burst. The standalone offline page uses an exclamation mark and a local retry button.
+
 ### Shell
 
 - **Skip link:** The first stop on every page. It is fixed 8px from the top-left, a 2px rule on the page ground in the label voice, and it sits off the top edge until it takes focus. Then it prints in place with the 4px red foot and jumps to `#content`.
 - **Landmarks:** The top bar is a `banner`; the rail is a complementary `aside` with a named `nav`; the Tool or page is `<main id="content">`. Never wrap the banner inside `main`.
-- **Sidebar:** A page-ground rail, 280px wide, that folds to the 60px dock. The header prints the logo and the `ri/tools` wordmark, or the logo alone when folded. The body prints the Tool catalog disclosure, so the set is one fold away at every width. The foot prints the language menu and the theme toggle, stacked in the dock. The rail is `sticky`, never `fixed`, and never takes the red or ink field: the color mode moves it with the page. Below 768px it becomes a left sheet with the close mark.
+- **Sidebar:** A red header holds the brand. The page-ground body carries the two groups. The current Tool has a red field, white label, wedge and cut edge. Hover inverts other rows. Keep the language and theme controls in the footer.
 - **Top bar:** One `sq-md` plain mark that folds the desk rail or opens the phone sheet, then the breadcrumb: Home as a link, and the open Tool or page as the bold current crumb with the red route stroke. It stays `sticky` and carries a 2px rule on its foot.
-- **Theme toggle:** An outline icon mark at `sq-md`, 44px on phones and 40px from 640px. A press sweeps the new palette out of the button in a 500ms circle; reduced motion swaps at once.
+- **Theme toggle:** An outline icon mark at `sq-md`, 44px on phones and 40px from 640px. A press moves the new palette across the page in 180ms; reduced motion swaps at once.
 - **Language toggle:** An outline mark with a globe and the language name (globe only on phones), in a 44px box on phones. It opens a single-select menu with the Group Label "Language".
 
 ### Buttons
@@ -495,19 +501,19 @@ A popover and a tooltip meet their trigger with a square tab: a 12px square of t
 Printed marks: confident, flat, and legible by shape in every state.
 
 - **Shape:** Square corners (0px). Uppercase label at 87.5% width with 0.05em tracking. Size `md` is 44px tall on phones and 40px from 640px, with 16px / 14px side padding. Icon-only sizes (`sq-*`) carry a 44px touch target. A Tool's one primary mark takes `md` (44px on a phone); compact ledger actions may take `xs`.
-- **Primary:** A 3px Poster Red outline with Text Red label at rest. Hover adds the red wash and an inset 2px second outline. Press fills solid red with a white label and moves the mark down 1px.
+- **Primary:** Use a 3px red outline and Text Red label. A separate square text button gets a 2px backing. Hover fills the button and leaves a 2px inset line. Press moves it 1px in 60ms and closes the offset. Release takes 90ms. Keep joined edges and icon hit areas clear.
 - **Secondary:** Secondary Paper fill with a 2px rule outline. Press fills solid ink with a paper label.
 - **Outline:** A 2px Control Edge outline. Hover doubles the outline in ink. Press fills solid ink.
 - **Plain:** No outline at rest. Hover draws the 2px ink outline. Used for the Tools word in the navbar, where a word needs no frame to read as a way in. The frame is the mark's line variable, so a mark can shed it at a breakpoint and keep every other state.
 - **Success / Warning / Danger:** The same mark model in the semantic hue: outline and wash text at rest, solid semantic fill when pressed.
 - **Disabled:** The outline fades to 40%, the label turns muted ink in every intent (at least 5:1 on every ground and tint; a faded hue fails AA), and a 3px line strikes through the whole mark.
-- **Focus:** A 3px bracket 7px outside the mark, with 10px arms at each side. It snaps in from a scale of 1.12 × 1.3 over 260ms. The bracket is unscaled at rest and scales only during the snap, so a hidden mark never adds to the page scroll width.
+- **Focus:** A 3px bracket 7px outside the mark, with 10px arms at each side. It snaps in from a scale of 1.12 × 1.3 over 80ms. The bracket is unscaled at rest and scales only during the snap, so a hidden mark never adds to the page scroll width.
 - **Pending:** The label changes (for example "Saving") and a square loader can sit in the mark. The cursor shows progress.
 
 ### Links
 
-- **Ink link:** Archivo 600 with a 2px Poster Red underline at 0.24em offset. Hover and press fill the words with red from the rule up and turn the text white. Disabled strikes the words through in muted ink. Focus uses the same bracket as a button.
-- The wordmark link in the shell sidebar has no underline and no fill.
+- **Ink link:** Archivo 600 with a 2px Poster Red underline at 0.24em offset. Hover and press invert the link on the primary field and thicken the underline. Disabled strikes the words through in muted ink. Focus uses the same bracket as a button.
+- The shell wordmark has no underline. Hover and press use an ink field with a white slash.
 
 ### Cards / Containers
 
@@ -521,7 +527,7 @@ Printed marks: confident, flat, and legible by shape in every state.
 ### Menus and Popovers
 
 - **Surface:** White Stock (Carbon Raised in dark mode), 2px rule frame, square, 6px inner padding for menus. At most 20rem wide.
-- **Motion:** A popover drops in like a pinned note: it unclips from the top, moves 6px down, and settles from a -4deg tilt over 280ms. It lifts out over 140ms.
+- **Motion:** A popover moves 6px without rotation in 160ms. Exit takes 100ms. A solid 2px backing follows the frame. The square tab has a cut end.
 - **Items:** Archivo 500, 0.875rem / 1.5rem (1rem on phones). Hover and keyboard focus put a solid ink bar behind the item with paper text (paper bar with ink text in dark mode). A selected item is bold with a check. A disabled item is muted and struck through.
 - **Section header:** Group Label style, 8px / 12px padding. With `separator`, a 2px rule closes it.
 - **Danger / warning items:** Text in the wash foreground of the semantic hue. Focus fills with the semantic wash.
@@ -594,16 +600,16 @@ A panel is a note pinned over the page. It never floats and it never blurs the p
 - **Frame:** A dialog puts a 2px rule under its header and over its footer. A sheet and a drawer drop the edge that lies against the viewport edge; a floating sheet keeps all four edges and sits 8px inside them.
 - **Title:** A dialog, a sheet, and a drawer carry their name in Ransom with `fit`, and keep the plain name for assistive technology. The description is Body at 0.875rem / 1.5rem in muted ink.
 - **Width:** A dialog takes a step from `2xs` to `5xl` (at most 64rem). The command menu takes `xs` to `3xl` (at most 48rem), opens at 10% from the top, and holds at most 80% of the visual viewport. A sheet is three quarters of the viewport wide and a drawer is full width; each is at most 320px, except a floating drawer, which takes at most 32rem.
-- **Motion:** A modal slams in from the side it came from, leaning on the slash angle (16deg) over 340ms with the expo ease, and unpins over 180ms. A sheet and a drawer take a 32px offset on the same slam. A popover drops from a -4deg tilt over 280ms and lifts out over 140ms. A tooltip tips toward its trigger over 200ms. Reduced motion puts every panel in place.
+- **Motion:** Modal, sheet and drawer move 6px from the anchor edge in 160ms. Exit takes 100ms. Dialog and drawer headers carry a short cut strip. Sheets mark the leading edge. Keep panels level. Reduced motion shows the final state.
 - **Command menu:** A search strip with a 2px closing rule over the list, a Group Label head, and key caps: a 2px rule frame on secondary paper at 0.6875rem, uppercase, 0.08em. The footer prints the same caps. An empty result prints the local poster: `0` in the numerals face and one line of words.
 - **Tooltip:** White Stock with a 2px rule, at most 20rem wide, 10px / 6px padding, at 0.875rem / 1.5rem from 640px. The inverse form is the one inverted panel: a solid ink block with paper words and muted text at 60%.
 - **Arrow:** A popover and a tooltip carry the square tab from Shapes, never a triangle.
 
 ### Navigation
 
-- **Navbar (a fixed strip, not the shell):** A red ground strip with the `ri/tools` wordmark (on this ground the letters are paper and the slash is ink) and two toggles. The theme toggle is an outline icon mark that swaps sun for moon; a press sweeps the new palette out of the button in a 500ms circle, and reduced motion swaps at once. The language toggle is an outline mark with a globe and the language name (globe only on phones) and opens a menu; on phones its box is 44px, not the label width, so three icon marks hold the bar. The **Tools mark** sits beside the wordmark and opens the Tool menu: a Group Label head and one row per Tool (the open one bold, checked, and `aria-current="page"`). The menu lists only the Tools: the wordmark is the way back to the Catalog, so the menu never repeats it. It is one framed grid mark at every width, the same frame the preferences wear, so the bar prints the same way on a phone and a desk and the frame is what makes a lone icon read as a control. The wordmark and the Tools mark sit at the left, the two preferences at the right.
+- **Navbar (a fixed strip, not the shell):** A red ground strip with the `ri/tools` wordmark (on this ground the letters are paper and the slash is ink) and two toggles. The theme toggle is an outline icon mark that swaps sun for moon; a press moves the new palette across the page in 180ms, and reduced motion swaps at once. The language toggle is an outline mark with a globe and the language name (globe only on phones) and opens a menu; on phones its box is 44px, not the label width, so three icon marks hold the bar. The **Tools mark** sits beside the wordmark and opens the Tool menu: a Group Label head and one row per Tool (the open one bold, checked, and `aria-current="page"`). The menu lists only the Tools: the wordmark is the way back to the Catalog, so the menu never repeats it. It is one framed grid mark at every width, the same frame the preferences wear, so the bar prints the same way on a phone and a desk and the frame is what makes a lone icon read as a control. The wordmark and the Tools mark sit at the left, the two preferences at the right.
 - **Category rail:** An ink ground. The catalog name sits pinned at the top in the Title voice over a 2px paper rule; the Category list scrolls under it. Categories are collapsible Group Label rows with their entry counts in fixed `3ch` columns. Entries are Archivo 0.9375rem, muted at rest; the active entry is bold paper.
-- **Tabs:** A tab is a printed mark: muted words at rest, ink on hover, a solid ink block with paper words when selected, struck when disabled. The list closes on a 2px rule; a 4px Poster Red route stroke slides along that rule to the selected tab over 500ms, and a vertical list takes the stroke on its start edge.
+- **Tabs:** A tab is a printed mark: muted words at rest, ink on hover, a solid ink block with paper words when selected, struck when disabled. The list closes on a 2px rule; a 4px Poster Red route stroke slides along that rule to the selected tab over 80ms, and a vertical list takes the stroke on its start edge.
 - **Breadcrumbs:** Links in a row, separated by a 14px × 2px rule leaned on the slash angle (16deg). The last mark is the open page; on a Tool it is the Tool's Ransom name in the shell bar, which is the page's one `h1` and never a link. Assistive technology reads the plain name, never the chips.
 - **Pagination:** A row of page marks in the button model, 6px apart, each a 36px cell on phones and 32px from 640px, with the number in the numerals face. The current page is a solid ink print with the red foot.
 - **Route stroke:** One 4px Poster Red line runs from a 12px square station at the active Category down to the active entry, then turns 16px into it. It moves over 500ms with the expo ease, and the turn draws after a 300ms delay.
@@ -615,7 +621,7 @@ A panel is a note pinned over the page. It never floats and it never blurs the p
 - **Faces:** Anton (1.06em), Abril Fatface (1.02em), Alfa Slab One (0.9em), Archivo 900 at 125% width (0.86em). The sizes match a shared cap height.
 - **Pose:** One interior chip per word of four or more letters tilts ±8deg. Each other chip tilts -4deg, 0, or +4deg and lifts by up to ±0.05em. About 28% of letters after the first are lowercase. About 30% of ink and red chips have one side cut on the slash angle; narrow letters are never cut. Chip padding is 0.04em 0.11em 0.02em, gap 0.06em, word gap 0.28em, with a 1px hairline edge.
 - **Pinned draws:** A name whose first draw reads poorly pins a later draw by name. The pin is part of the cut, so the navbar, the card, and every other surface print the same note; a caller may still ask for a named draw.
-- **Assembly:** When a heading enters the view, its chips fly in from scattered positions at 1.4× scale and settle over 560ms with the expo ease, 26ms apart, out of reading order. A heading already in view assembles at once through CSS alone.
+- **Assembly:** Start at 1.12× scale. Settle in 260ms with the expo ease. Stagger by 16ms up to 160ms. Up to eight chips share a backing. The fitted word reserves 4px. Mastheads use the actual container width.
 - **Reduced motion:** The chips hold the composed note. Nothing travels.
 
 ### Variant cell
@@ -624,8 +630,8 @@ A panel is a note pinned over the page. It never floats and it never blurs the p
 
 ### Loader
 
-- **Spin (default):** Four 9-unit squares round a square, lighting in turn (0.8s, stepped, 0.2s apart).
-- **Ring:** A square track at 22% opacity with one solid run that travels its edge (0.9s, linear). The pending route uses it at 48px in Text Red.
+- **Spin (default):** Three cut strips move 2px and fade in five 900ms cycles. Start each 120ms after the previous strip.
+- **Ring:** A quarter of the square track advances in four steps per 1.2s cycle. Stop after four cycles. Keep the status available to assistive technology.
 
 ### Toast
 
@@ -637,13 +643,13 @@ The shared devices of the Feedback and Data Display families. One record here, n
 
 - **The row:** A table row, a grid-list row, a tree row, a list-box item, a bar-list row and a leaderboard row print on the paper ground. Hover and press put a solid ink bar behind the row with paper words. Selected, where the row can be selected, keeps the bar and takes the red foot. Focus takes the inside bracket. Disabled mutes the words and strikes them.
 - **The proof row:** The Squeeze Batch list uses the same row, read-only, with no head. From 640px it sets four columns: a 3.5rem picture plate (a 2px hairline frame on muted paper that prints the extension until the picture covers it), the file (name, then one meta line `PNG · 128.1 KB · 1280×720 → 96.3 KB · JPEG · q95` with the output in the success wash ink, or in the warning wash ink when the output grew, and muted ink when it did not change), the status (a delta stamp in the success or warning wash and the state word in a fixed 8.5rem column), and two `sq-xs` marks (Download, only once there is a file, and Remove). A queued row holds the Download column empty, so the words line up. Below 640px the status moves under the file. Notes, a problem, and the recoveries print under the meta line; a Multi row lists its three formats on one wrapping line, each part's delta in the same ink. A row has no per-image Target: the job ticket owns the Target.
-- **The totals:** A finished run (no row pending, no run live) closes the Batch list with a 3px rule that prints from the left and four equal cells on shared 2px hairline rules: Total in, Total out, Saved, Reduction. The label is the Group Label voice in muted ink; the figure is the numerals face at 800, `clamp(1.625rem, 3.4vw, 2.625rem)`, landing 80ms apart; the unit stays in the label voice. Saved and Reduction name the outcome in their ink: the success wash ink when the Batch saves bytes, the warning wash ink when Reduction is negative, and plain ink when nothing changed. Two cells to a row below 1024px.
+- **The totals:** Four cells show Total in, Total out, Saved and Reduction. Below 1024px use two columns. When a finished Batch has a Done row, every row meets the Target and the rounded reduction is positive, the reduction figure lands once. Scale from 1.06 to 0.99 at 75%, then 1 in 220ms. Reduced motion leaves the figure still.
 - **The ledger:** A table is a 2px ink rule frame with separated borders, a Group Label head over a rule, and a 2px rule under every cell.
-- **The stamp:** A badge is a square 2px frame in the label voice, one word tall. On a solid ink bar it turns to the paper side. The round seal is opt-in.
+- **The stamp:** A square badge has a 2px frame with a 4px leading edge. Let longer names wrap. On a solid ink bar it turns to the paper side. The round seal is opt-in.
 - **The measure:** A progress bar and a meter are a 2px rule frame with a solid fill inside, and the figure beside them in the one numerals face, in a fixed column. A bar-list row and a leaderboard row are a 2px Control Edge rule with a 4px ink reach over it.
-- **The note:** A square 2px frame, a wash of the status hue, and a 24px square indicator plate with a 2px rule holding the glyph that names the state. The frame takes the wash foreground, not the fill hue. The glyphs are fixed: an `i` for info, a triangle for warning, an exclamation for danger, a check for success. The default note carries no plate, only the card surface and the rule.
+- **The note:** A square 2px frame with a 4px top rule, a wash of the status hue, and a 24px square indicator plate with a 2px rule holding the glyph that names the state. The frame takes the wash foreground, not the fill hue. The glyphs are fixed: an `i` for info, a triangle for warning, an exclamation for danger, a check for success. The default note carries no plate, only the card surface and the rule.
 - **The dial:** A square frame with a run travelling its edge and the figure set in the middle in the numerals face.
-- **The blank:** A loading skeleton is a muted plate that blinks in hard steps and holds the full plate under reduced motion.
+- **The blank:** A skeleton holds its final size on a static muted plate.
 
 **The Reach Rule.** A bar that ranks values takes the slider's reach: a 2px Control Edge rule with a 4px ink stroke over it, so the value reads by weight and not by hue. A bar-list row and a leaderboard row use it, and the figure stays in a fixed column beside it.
 
@@ -680,7 +686,7 @@ A chart is a proof sheet, not a color wheel. The shared devices of every chart t
 - **No gradients.** The area chart's `fillType="gradient"` keeps its prop and prints the default proof screen instead. `solid` prints a low solid tone; `none` prints the stroke only. A true color ramp and the alpha checker are content, not decoration.
 - **Sizes:** 370px tall from a wide screen, 200px on a phone by default. A pie, radar, or radial chart may set its own height. The chart never scrolls sideways.
 - **Polar charts:** A pie, radar, and radial bar share the proof ground: a 2px hairline polar grid, no radius axis, and a paper-chip legend. A radial bar keeps a 25% center hole and prints one ring per row.
-- **Reduced motion:** Marks hold the composed state.
+- **Motion:** Chart geometry is static by default. A native 3px inset outline identifies keyboard focus on a legend button. Keep the active proof mark and name together.
 
 ### Family index
 

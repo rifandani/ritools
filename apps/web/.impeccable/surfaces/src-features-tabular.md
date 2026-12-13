@@ -36,7 +36,7 @@ confirmed product decisions supply the scope.
 The source files were inspected because the context launch incorrectly treated
 the route `/tabular` as a filesystem root. No missing product context is inferred.
 
-Brand expression stays in the red navbar, Ransom name, square controls, 2px cell
+Brand expression stays in the shell brand strip, Ransom name, square controls, 2px cell
 rules, 3px major divisions, and printed focus/selection marks. Use Archivo for
 controls and text. Use Martian Mono for row numbers and counters. Cell data uses
 the body face, not a second monospace theme. Red selection has an outline and
@@ -46,7 +46,7 @@ and map grid CSS variables to them. No blue grid theme or private palette ships.
 
 ## Sequence and hierarchy
 
-1. Shared navbar and skip link outside `main#content`; the breadcrumb trail ends in the Ransom "Tabular".
+1. Shared banner and skip link outside `main#content`; the breadcrumb trail ends in the Ransom "Tabular".
 2. Empty input: Browse/drop, accepted formats, Open a sample. Once a file is
    open, the input stands down and the frame takes the drop.
 3. Workbook values-only Note at the top of the editor. Show stored-result and

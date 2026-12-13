@@ -67,9 +67,9 @@ Matte is the stencil, the Magic Brush is the knife, and the Backdrop is the
 paper sweep. It refuses the background-remover default: a centered upload card,
 a magic-wand icon, and a purple gradient.
 
-OWN-WORLD: Ransom Calling Card, unchanged. Poster Red, ink, paper, white; zero
-radius; 2px rules and 3px heavy rules; no shadows, glass, or gradients; 4deg
-tilt and 16deg slash only; Martian Mono at 75% width for every number; printed
+OWN-WORLD: The Pinned Ransom Note. Poster Red, ink, paper, white; zero
+radius; 2px rules and 3px heavy rules; no shadows, glass, or gradients; 4deg tilt,
+8deg display accent and 16deg slash; Martian Mono at 75% width for every number; printed
 marks that outline, fill when pressed, strike when disabled, and bracket on
 focus. The one ink field is the canvas; the one red action mark is **Cut out**.
 
@@ -82,7 +82,7 @@ under the removed area. They choose a Backdrop and Feather, a format and a
 quality, and press **Cut out**. The result stamps in with the dimensions, the
 size, the format, and the model. They download the Cutout; the input never moves.
 
-FIRST VIEWPORT: Red navbar with the breadcrumb trail ending in the Ransom
+FIRST VIEWPORT: Page-ground banner with the breadcrumb trail ending in the Ransom
 "Unmask". Below, the promise line, then two zones on paper: the **Plate** (8/12)
 with the canvas in a 2px frame, the before/after rule, the facts line, and the
 Magic Brush tray; the **Cutting desk** (3/12) with the Backdrop cards, the
