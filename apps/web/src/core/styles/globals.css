@@ -85,8 +85,8 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --animate-loader-run: loader-run 0.9s linear infinite;
-  --animate-loader-blink: loader-blink 0.8s steps(1, end) infinite;
+  --animate-loader-run: loader-run 1.2s steps(4, end) 4;
+  --animate-loader-blink: loader-blink 900ms ease-in-out 5;
   --animate-note-drop: note-drop var(--motion-enter) var(--ease-out-expo) both;
   --animate-note-lift: note-lift var(--motion-exit) ease-in both;
   --animate-note-slam: note-slam var(--motion-enter) var(--ease-out-expo) both;
@@ -99,15 +99,16 @@
 
   @keyframes loader-run {
     to {
-      stroke-dashoffset: -72;
+      transform: rotate(360deg);
     }
   }
   @keyframes loader-blink {
     0% {
       opacity: 1;
     }
-    25% {
-      opacity: 0.22;
+    50% {
+      transform: translateY(-2px);
+      opacity: 0.4;
     }
   }
   @keyframes note-drop {
@@ -1484,5 +1485,23 @@
     [data-slot="navbar-item"] {
       min-block-size: 44px;
     }
+  }
+}
+
+@layer components {
+  .panel-heading::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 6px;
+    width: min(38%, 9rem);
+    background: var(--primary);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.72px) 100%, 0 100%);
+    pointer-events: none;
+  }
+
+  [data-slot="progress-content"],
+  [data-slot="meter-fill"] {
+    box-shadow: inset -2px 0 0 var(--rule);
   }
 }

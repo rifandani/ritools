@@ -84,9 +84,9 @@ export function ProgressBarTrack({ className, ref, ...props }: React.ComponentPr
     <span data-slot="progress-bar-track" className="relative block w-full">
       <style>{`
         @keyframes progress-slide {
-          0% { inset-inline-start: 0% }
-          50% { inset-inline-start: 70% }
-          100% { inset-inline-start: 0% }
+          0% { transform: translateX(0) }
+          50% { transform: translateX(233.33%) }
+          100% { transform: translateX(0) }
         }
       `}</style>
       <div ref={ref} className="flex w-full items-center gap-x-2" {...props}>
@@ -101,13 +101,13 @@ export function ProgressBarTrack({ className, ref, ...props }: React.ComponentPr
             {!isIndeterminate ? (
               <div
                 data-slot="progress-content"
-                className="h-full rounded-none bg-primary transition-[width] duration-200 ease-linear will-change-[width] motion-reduce:transition-none forced-colors:bg-[Highlight]"
+                className="h-full rounded-none bg-primary forced-colors:bg-[Highlight]"
                 style={{ width: `${percentage}%` }}
               />
             ) : (
               <div
                 data-slot="progress-content"
-                className="h-full w-[30%] rounded-none bg-primary animate-[progress-slide_2000ms_steps(8,end)_infinite] motion-reduce:animate-none forced-colors:bg-[Highlight]"
+                className="h-full w-[30%] rounded-none bg-primary animate-[progress-slide_1600ms_ease-in-out_3] motion-reduce:animate-none forced-colors:bg-[Highlight]"
               />
             )}
           </div>

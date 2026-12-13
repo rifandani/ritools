@@ -51,7 +51,7 @@ const ProgressCircle = ({ className, ref, ...props }: ProgressCircleProps) => {
               strokeLinecap="square"
               pathLength={72}
               strokeDasharray="18 54"
-              className="animate-loader-run"
+              className="origin-center animate-loader-run motion-reduce:animate-none"
             />
           ) : (
             <rect
