@@ -53,7 +53,7 @@ const ToggleGroup = ({
           [
             // One printed strip: every item draws its own closed frame and
             // overlaps the one before it, so a shared rule prints once.
-            "isolate inline-flex max-w-full",
+            "isolate inline-flex max-w-full *:min-w-0",
             orientation === "horizontal" ? "flex-row" : "flex-col",
             // Seals stand apart, one round mark each; square marks join.
             isCircle

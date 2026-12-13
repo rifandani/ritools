@@ -647,7 +647,8 @@
     --mark-on-fill: var(--bg);
     --mark-hover-line: var(--mark-line);
     --mark-weight: 2px;
-    --mark-foot: var(--red);
+    --mark-foot: var(--primary);
+    transition: transform var(--motion-release) ease-out;
     --mark-foot-weight: 4px;
     position: relative;
     border: var(--mark-weight) solid var(--mark-line);
@@ -683,7 +684,8 @@
     background-color: var(--mark-fill);
     color: var(--mark-on-fill);
     box-shadow: none;
-    translate: 0 1px;
+    transform: translateY(1px);
+    transition-duration: var(--motion-press);
   }
 
   .mark:where([data-disabled], [data-demo="disabled"] *) {
@@ -870,8 +872,10 @@
     [data-demo="pressed"] *
   ) {
     color: var(--primary-fg);
-    text-decoration-color: transparent;
-    box-shadow: inset 0 -1.3em 0 var(--primary);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.1em;
+    background-color: var(--primary);
   }
 
   .ink-link:where([data-disabled], [data-demo="disabled"] *) {
@@ -1318,6 +1322,56 @@
     ) {
       outline: 3px solid Highlight;
       outline-offset: 2px;
+    }
+  }
+}
+
+@layer components {
+  /* Two printed strips leave the middle transparent to the control.
+     Keep ::before available for the expanded square target on icon buttons. */
+  .primary-mark:not(
+      .rounded-full,
+      .touch-target,
+      [data-disabled],
+      [data-slot="button-group"] > *
+    )::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: calc(-1 * var(--mark-weight));
+    border-inline-end: var(--backing) solid var(--rule);
+    border-bottom: var(--backing) solid var(--rule);
+    transform: translate(var(--backing), var(--backing));
+    transition: transform var(--motion-release) ease-out;
+  }
+
+  .primary-mark:is([data-pressed], [data-demo="pressed"] *):not(
+      .touch-target
+    )::before {
+    transform: none;
+    transition-duration: var(--motion-press);
+  }
+
+  .primary-mark:not(
+      .rounded-full,
+      .touch-target,
+      [data-pressed],
+      [data-demo="pressed"] *
+    ):where([data-hovered], [data-demo="hover"] *):not([data-disabled]) {
+    background: var(--mark-fill);
+    color: var(--mark-on-fill);
+    box-shadow: inset 0 0 0 2px var(--mark-on-fill);
+  }
+
+  .command-strip {
+    border-block-start-width: 4px;
+    border-block-start-color: var(--primary);
+  }
+
+  @media (pointer: coarse) {
+    .mark {
+      min-inline-size: 44px;
+      min-block-size: 44px;
     }
   }
 }

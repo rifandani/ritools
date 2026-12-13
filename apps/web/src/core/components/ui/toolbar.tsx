@@ -33,7 +33,7 @@ const Toolbar = ({ orientation = "horizontal", isCircle, className, ...props }: 
             // A strip of white stock in a 2px rule. A long toolbar wraps on a
             // phone, so no item hides past the edge; the 8px inset leaves room
             // for the focus bracket.
-            "group inline-flex max-w-full gap-1.5 border-2 border-rule bg-overlay p-2 text-overlay-fg",
+            "command-strip group inline-flex max-w-full gap-1.5 border-2 border-rule bg-overlay p-2 text-overlay-fg",
             // The strip stays square; `isCircle` makes each item a seal.
             "rounded-none",
             orientation === "horizontal"
@@ -55,7 +55,7 @@ const ToolbarGroup = ({ isDisabled, className, ...props }: ToolbarGroupProps) =>
     <ToolbarGroupContext value={{ isDisabled }}>
       <Group
         className={cx(
-          "flex gap-1.5 group-orientation-vertical:flex-col group-orientation-vertical:items-start group-orientation-horizontal:items-center",
+          "flex max-w-full flex-wrap gap-1.5 group-orientation-vertical:flex-col group-orientation-vertical:items-start group-orientation-horizontal:items-center",
           className
         )}
         {...props}

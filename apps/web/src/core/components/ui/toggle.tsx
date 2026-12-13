@@ -9,7 +9,7 @@ export const toggleStyles = tv({
   base: [
     // Printed marks (globals.css), plus the selected print: a solid fill with
     // a red foot. Toggles, toggle groups, and toolbars share it.
-    "mark isolate inline-flex items-center justify-center font-bold uppercase tracking-[0.05em] [font-stretch:87.5%] outline-0",
+    "mark isolate inline-flex max-w-full [overflow-wrap:anywhere] items-center justify-center font-bold uppercase tracking-[0.05em] [font-stretch:87.5%] outline-0",
     "*:[svg]:-mx-0.5 *:[svg]:shrink-0 *:[svg]:self-center",
     "*:data-[slot=loader]:-mx-0.5 *:data-[slot=loader]:shrink-0 *:data-[slot=loader]:self-center",
     "forced-colors:border-[ButtonBorder]",
