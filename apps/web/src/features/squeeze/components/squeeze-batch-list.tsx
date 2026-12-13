@@ -60,13 +60,13 @@ const TOTAL_TONE = {
 const Total = ({
   figure,
   label,
-  order,
+  celebrate = false,
   tone = "neutral",
   unit,
 }: {
   readonly figure: string;
   readonly label: string;
-  readonly order: number;
+  readonly celebrate?: boolean;
   readonly tone?: TotalTone;
   readonly unit: string;
 }) => (
@@ -76,8 +76,10 @@ const Total = ({
     </dt>
     <dd className={cn("flex items-baseline gap-x-1.5", TOTAL_TONE[tone])}>
       <span
-        className="num animate-num-land inline-block origin-bottom-left text-[clamp(1.625rem,3.4vw,2.625rem)] leading-none font-extrabold"
-        style={{ animationDelay: `${300 + order * 80}ms` }}
+        className={cn(
+          "num inline-block origin-bottom-left text-[clamp(1.625rem,3.4vw,2.625rem)] leading-none font-extrabold",
+          celebrate && "success-landing"
+        )}
       >
         {figure}
       </span>
@@ -122,26 +124,27 @@ export const SqueezeBatchTotals = ({
         <Total
           figure={totalIn.figure}
           label={t("squeezeTotalIn")}
-          order={0}
           unit={totalIn.unit}
         />
         <Total
           figure={totalOut.figure}
           label={t("squeezeTotalOut")}
-          order={1}
           unit={totalOut.unit}
         />
         <Total
           figure={saved.figure}
           label={t("squeezeTotalSaved")}
-          order={2}
           tone={savedTone}
           unit={saved.unit}
         />
         <Total
           figure={reduction < 0 ? `−${Math.abs(reduction)}` : String(reduction)}
           label={t("squeezeTotalReduction")}
-          order={3}
+          celebrate={
+            summary.done > 0 &&
+            reduction > 0 &&
+            summary.underTarget === summary.total
+          }
           tone={reductionTone}
           unit="%"
         />
@@ -203,12 +206,12 @@ export const SqueezeBatchList = ({
       <>
         <h2 className="sr-only">{t("squeezeFilesHeading")}</h2>
         <div className="border-rule flex flex-col items-center justify-center border-2 px-4 py-10 text-center sm:px-6">
-          <p className="num text-[clamp(4rem,12vw,7rem)] leading-none font-extrabold">
+          <p className="poster-number num text-[clamp(4rem,12vw,7rem)] leading-none font-extrabold">
             0
           </p>
           <div
             aria-hidden="true"
-            className="bg-red mt-4 h-3 w-44 -skew-x-[16deg]"
+            className="poster-slash bg-red mt-4 h-3 w-44"
           />
           <p className="font-display mt-5 text-2xl font-black uppercase [font-stretch:75%]">
             {t("squeezeEmptyTitle")}

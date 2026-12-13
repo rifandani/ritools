@@ -17,8 +17,8 @@ const CatalogHeader = () => {
   const { t } = useTranslation();
 
   return (
-    <header className="flex flex-col gap-y-4">
-      <h1 className="font-display text-[clamp(3.5rem,9vw,6.5rem)] leading-[0.9] font-black tracking-tight uppercase [font-stretch:75%]">
+    <header className="catalog-poster flex flex-col gap-y-6">
+      <h1 className="font-display text-[clamp(2.5rem,8.5vw,6.5rem)] leading-[0.9] font-black tracking-tight uppercase [font-stretch:75%]">
         {t("homeTitle")}
       </h1>
       <p className="text-fg max-w-[56ch] text-[clamp(1.25rem,1.5vw,1.5rem)] leading-[1.35] font-medium text-pretty">

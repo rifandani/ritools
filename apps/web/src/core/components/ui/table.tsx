@@ -122,10 +122,10 @@ const TableBody = <T extends object>({ renderEmptyState, ...props }: TableBodyPr
           renderEmptyState(state)
         ) : (
           <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
-            <span className="num text-[clamp(2.5rem,8vw,4rem)] leading-[0.82] font-extrabold text-fg">0</span>
+            <span className="poster-number num text-[clamp(2.5rem,8vw,4rem)] leading-[0.82] font-extrabold">0</span>
             <span
               aria-hidden
-              className="h-3 w-44 bg-primary [transform:skewX(var(--angle-slash))]"
+              className="poster-slash h-3 w-44 max-w-full bg-primary"
             />
             <CardTitle className="text-lg">No rows yet</CardTitle>
             <CardDescription className="max-w-[36ch] text-center">

@@ -106,8 +106,7 @@ const CommandMenu = ({
               "border-rule row-start-2 border-2 bg-overlay text-start text-overlay-fg outline-hidden",
               "max-h-[calc(var(--visual-viewport-height)*0.8)] w-full sm:fixed sm:top-[10%] sm:left-1/2 sm:-translate-x-1/2",
               sizes[size],
-              // The panel slams down from the top on the slash angle.
-              "[--slam-y:-28px] [--slam-r:calc(var(--angle-slash)*1)]",
+              "[--slam-y:-6px]",
               "entering:animate-note-slam exiting:animate-note-unpin",
               className
             )}

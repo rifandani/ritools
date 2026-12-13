@@ -653,7 +653,7 @@ The shared devices of the Feedback and Data Display families. One record here, n
 
 **The Paper Side Rule.** A badge on a solid ink bar turns to the paper side: the border and the words take the bar's foreground, and the badge's own wash clears.
 
-**The Local Poster Rule.** An empty result reuses the poster page at a local scale: the numeral `0` in the numeral-display voice, a 16deg red slash bar, and one line of words.
+**The Local Poster Rule.** Keep the zero and the 16° bar. Allow one burst behind the zero. Let the message wrap. Keep the recovery action outside the decoration.
 
 **The Ledger Rule.** A table draws its rules per cell, with separated borders, so a row rule and a column rule never collapse into one another. The red foot of a selected row prints on the cell, over its own rule.
 

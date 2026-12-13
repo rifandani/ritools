@@ -85,12 +85,12 @@ const EmptyResult = ({
     aria-live="polite"
     className={`${GUTTER} flex flex-col items-start py-20`}
   >
-    <p className="num text-fg text-[clamp(6rem,20vw,12rem)] leading-[0.8] font-extrabold">
+    <p className="poster-number num text-[clamp(6rem,20vw,12rem)] leading-[0.8] font-extrabold">
       0
     </p>
     <span
       aria-hidden
-      className="bg-primary mt-6 mb-8 block h-3 w-44 -skew-x-16"
+      className="poster-slash bg-primary mt-6 mb-8 block h-3 w-44"
     />
     <h2 className="font-display max-w-4xl text-[clamp(2rem,5.5vw,3.75rem)] leading-[0.95] font-black uppercase [font-stretch:75%]">
       Nothing here is called{" "}

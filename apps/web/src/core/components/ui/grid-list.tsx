@@ -140,7 +140,7 @@ const GridListItem = ({ className, children, ...props }: GridListItemProps) => {
 }
 
 const GridListEmptyState = ({ ref, className, ...props }: React.ComponentProps<"div">) => (
-  <div ref={ref} className={cn("grid place-items-center p-8 text-center", className)} {...props} />
+  <div ref={ref} className={cn("local-poster grid place-items-center gap-4 p-8 text-center", className)} {...props} />
 )
 
 const GridListSpacer = ({ className, ref, ...props }: React.ComponentProps<"div">) => {

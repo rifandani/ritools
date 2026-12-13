@@ -97,9 +97,10 @@ export const GridListShowcase = () => (
           items={noFiles}
           renderEmptyState={() => (
             <GridListEmptyState>
-              <span className="num text-[clamp(2.5rem,8vw,4rem)] leading-[0.82] font-extrabold">
+              <span className="poster-number num text-[clamp(2.5rem,8vw,4rem)] leading-[0.82] font-extrabold">
                 0
               </span>
+              <span aria-hidden className="poster-slash bg-primary h-2 w-32" />
               <span className="text-muted-fg text-sm">
                 No files in this Batch.
               </span>
