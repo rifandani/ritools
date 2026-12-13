@@ -1017,6 +1017,8 @@
   }
 
   .wordmark-slash {
+    display: inline-block;
+    transform: scaleY(1.18);
     color: var(--wordmark-slash);
   }
 
@@ -1057,6 +1059,26 @@
     white-space: nowrap;
   }
 
+  .ransom-word[data-backed] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ransom-word[data-backed]::before {
+    content: "";
+    position: absolute;
+    inset: 9% 0 5%;
+    z-index: -1;
+    background: var(--rule);
+    transform: translate(var(--backing), var(--backing))
+      skewX(calc(-1 * var(--angle-display)));
+    pointer-events: none;
+  }
+
+  [data-ransom="waiting"] .ransom-word::before {
+    visibility: hidden;
+  }
+
   .ransom-chip {
     display: inline-block;
     padding: 0.04em 0.11em 0.02em;
@@ -1065,8 +1087,8 @@
     color: var(--chip-fg);
     box-shadow: 0 0 0 1px var(--chip-edge);
     transform: translateY(var(--dy, 0)) rotate(var(--r, 0deg));
-    animation: ransom-in 560ms var(--ease-out-expo) both;
-    animation-delay: calc(var(--order, 0) * 26ms);
+    animation: ransom-in 260ms var(--ease-out-expo) both;
+    animation-delay: min(160ms, calc(var(--order, 0) * 16ms));
   }
 
   .ransom-chip[data-chip="white"] {
@@ -1140,7 +1162,7 @@
   from {
     opacity: 0;
     transform: translate(var(--sx, 0), var(--sy, 0)) rotate(var(--sr, 0deg))
-      scale(1.4);
+      scale(1.12);
   }
   45% {
     opacity: 1;

@@ -17,7 +17,7 @@ const Heading = ({ className, level = 1, ...props }: HeadingProps) => {
       className={cn(
         // Plain print in the poster voice: Archivo at 75% width, uppercase.
         // Ransom is only for names (Tool names, state words); see `Ransom`.
-        "text-balance font-display text-fg uppercase [font-stretch:75%]",
+        "text-balance [overflow-wrap:anywhere] font-display text-fg uppercase [font-stretch:75%]",
         level === 1 && "font-black text-[2rem]/[2.25rem] tracking-[0.01em]",
         level === 2 && "font-black text-2xl/7 tracking-[0.01em]",
         level === 3 && "font-extrabold text-lg/6 tracking-[0.02em]",

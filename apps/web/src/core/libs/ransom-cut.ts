@@ -42,7 +42,7 @@ export interface Cut {
   face: Face;
   chip: Chip;
   /** Rest pose: tilt in units of `--angle-tilt`, lift in em. */
-  tilt: -1 | 0 | 1;
+  tilt: -2 | -1 | 0 | 1 | 2;
   dy: number;
   snip: "l" | "r" | undefined;
   /** Assembly: landing order, and where the chip flies in from. */
@@ -64,7 +64,7 @@ export const RANSOM_GEOMETRY = {
   gap: 0.06,
   /** Gap between two words. */
   wordGap: 0.28,
-  /** The tilt of a chip: -4deg, 0, or +4deg. */
+  /** One tilt step. The accent chip takes two steps. */
   tilt: 4,
   /** The slant of a scissor cut: 16deg. */
   slash: 16,
@@ -181,8 +181,12 @@ export const cutWords = (
   let face: Face | undefined;
   let chip: Chip | undefined;
   let index = 0;
-  return words.map((word) =>
-    [...word].map((letter, i) => {
+  return words.map((word) => {
+    const letters = [...word];
+    // Pick an interior chip without consuming a draw from a pinned name.
+    const accent =
+      letters.length < 4 ? -1 : 1 + (hash(word) % (letters.length - 2));
+    return letters.map((letter, i) => {
       face = pick(random, FACES, face);
       chip = pick(random, chips, chip);
       const lower = i > 0 && random() < 0.28;
@@ -191,7 +195,7 @@ export const cutWords = (
         char: lower ? letter.toLowerCase() : letter.toUpperCase(),
         face,
         chip,
-        tilt: tiltOf(roll),
+        tilt: i === accent ? (roll < 0.5 ? -2 : 2) : tiltOf(roll),
         dy: Math.round((random() - 0.5) * 10) / 100,
         snip: snipOf(random, chip, letter),
         /* v8 ignore next -- @preserve index counts every letter. */
@@ -202,6 +206,6 @@ export const cutWords = (
       };
       index += 1;
       return cut;
-    })
-  );
+    });
+  });
 };

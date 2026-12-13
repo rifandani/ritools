@@ -81,6 +81,15 @@ describe("RANSOM_GEOMETRY", () => {
 });
 
 describe("cutWords variety", () => {
+  it("limits the display angle to one interior letter per long word", () => {
+    for (const word of cutWords("A Set Squeeze Tabular", "paper")) {
+      const accents = word.filter((letter) => Math.abs(letter.tilt) === 2);
+      expect(accents).toHaveLength(word.length >= 4 ? 1 : 0);
+      expect(accents).not.toContain(word.at(0));
+      expect(accents).not.toContain(word.at(-1));
+    }
+  });
+
   it("uses every tilt and both snip sides across several notes", () => {
     const tilts = new Set<number>();
     const snips = new Set<string | undefined>();
@@ -99,7 +108,7 @@ describe("cutWords variety", () => {
       }
     }
 
-    expect([...tilts].toSorted()).toEqual([-1, 0, 1]);
+    expect([...tilts].toSorted((a, b) => a - b)).toEqual([-2, -1, 0, 1, 2]);
     expect(snips).toContain("l");
     expect(snips).toContain("r");
     expect(snips).toContain(undefined);

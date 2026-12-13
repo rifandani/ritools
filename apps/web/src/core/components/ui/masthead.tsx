@@ -44,9 +44,9 @@ export const Masthead = ({
   note,
   className,
 }: MastheadProps) => (
-  <header className={cn("flex flex-col gap-y-4", className)}>
+  <header className={cn("@container flex min-w-0 flex-col gap-y-4", className)}>
     <div
-      className="flex flex-col gap-y-4 lg:grid lg:grid-cols-[minmax(var(--name-column),auto)_minmax(0,1fr)] lg:items-end lg:gap-x-16"
+      className="flex flex-col gap-y-4 @3xl:grid @3xl:grid-cols-[min(var(--name-column),60%)_minmax(0,1fr)] @3xl:items-end @3xl:gap-x-10"
       style={
         {
           "--name-size": NAME_SIZE,
@@ -56,7 +56,8 @@ export const Masthead = ({
     >
       <Ransom
         as="h1"
-        className="text-[length:var(--name-size)] max-sm:[--angle-tilt:0deg] max-sm:[--slash-run:0]"
+        fit
+        className="text-[length:var(--name-size)] min-w-0"
       >
         {name}
       </Ransom>

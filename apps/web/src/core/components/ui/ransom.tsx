@@ -104,11 +104,12 @@ export function Ransom({
         {words.map((word, w) => (
           <span
             className="ransom-word"
+            data-backed={word.length <= 8 || undefined}
             // Each word is its own line unit; `fit` scales it to the line.
             key={`${w}-${word.map((cut) => cut.char).join("")}`}
             style={
               fit
-                ? { fontSize: `min(1em, calc(100cqi / ${(word.length * 1.12).toFixed(2)}))` }
+                ? { fontSize: `min(1em, calc((100cqi - 4px) / ${(word.length * 1.12).toFixed(2)}))` }
                 : undefined
             }
           >
