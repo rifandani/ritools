@@ -107,7 +107,7 @@ export function RadialBarChart({
       layout="radial"
       {...props}
     >
-      {({ chartId, reduceMotion, selectedLegend }) => {
+      {({ chartId, selectedLegend }) => {
         const chartData = usesDataColors
           ? data.map((item, index) => {
               if (typeof item.fill === "string") {
@@ -173,7 +173,7 @@ export function RadialBarChart({
                 dataKey={item.dataKey}
                 fill={fill}
                 fillOpacity={isDimmed ? 0.12 : fillOpacity}
-                isAnimationActive={!reduceMotion}
+                isAnimationActive={false}
                 key={item.dataKey}
                 name={item.name ?? item.dataKey}
                 stroke={usesDataColors ? "var(--bg)" : color}

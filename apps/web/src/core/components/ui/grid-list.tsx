@@ -64,7 +64,7 @@ const GridListItem = ({ className, children, ...props }: GridListItemProps) => {
       textValue={textValue}
       {...props}
       className={cx(
-        "group/ink-bar group relative min-w-0 px-3 py-2.5 outline-hidden [--me-icon:--spacing(2)]",
+        "command-row group/ink-bar group relative min-w-0 px-3 py-2.5 outline-hidden [--me-icon:--spacing(2)]",
         "flex min-w-0 cursor-default items-center gap-2 sm:gap-2.5",
         "dragging:cursor-grab dragging:opacity-70 dragging:**:[[slot=drag]]:text-fg",
         "**:[svg:not([data-slot='check-indicator'])]:size-5 **:[svg:not([data-slot='check-indicator'])]:shrink-0 **:[svg:not([data-slot='check-indicator'])]:text-muted-fg sm:**:[svg:not([data-slot='check-indicator'])]:size-4",
@@ -78,7 +78,7 @@ const GridListItem = ({ className, children, ...props }: GridListItemProps) => {
         "data-[selected]:shadow-[inset_0_-4px_0_var(--primary)]",
         // Focus: the world's bracket, two 3px arms at each side, drawn inside
         // the row.
-        "bracket after:inset-0",
+        "bracket after:inset-0 after:border-current",
         // Disabled: muted ink.
         "data-[disabled]:text-muted-fg",
         "[[data-demo=disabled]_&]:text-muted-fg",
@@ -140,7 +140,7 @@ const GridListItem = ({ className, children, ...props }: GridListItemProps) => {
 }
 
 const GridListEmptyState = ({ ref, className, ...props }: React.ComponentProps<"div">) => (
-  <div ref={ref} className={cn("grid place-items-center p-8 text-center", className)} {...props} />
+  <div ref={ref} className={cn("local-poster grid place-items-center gap-4 p-8 text-center", className)} {...props} />
 )
 
 const GridListSpacer = ({ className, ref, ...props }: React.ComponentProps<"div">) => {

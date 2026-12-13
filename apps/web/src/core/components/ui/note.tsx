@@ -36,7 +36,7 @@ export function Note({ indicator = true, intent = "default", className, ...props
     <div
       data-slot="note"
       className={cn([
-        "grid w-full grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1 rounded-none border-2 p-4 text-sm/6",
+        "grid w-full [overflow-wrap:anywhere] grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-1 rounded-none border-2 border-t-4 p-4 text-sm/6",
         "*:[a]:underline **:[strong]:font-bold",
         intent === "default" && "border-rule bg-card text-fg",
         intent === "info" && "border-rule bg-info-subtle text-info-subtle-fg",
@@ -59,7 +59,7 @@ export function Note({ indicator = true, intent = "default", className, ...props
           <IconComponent className="size-4 shrink-0" />
         </span>
       )}
-      <div className="text-pretty group-has-[svg]:col-start-2">{props.children}</div>
+      <div className="text-pretty only:col-span-full">{props.children}</div>
     </div>
   )
 }

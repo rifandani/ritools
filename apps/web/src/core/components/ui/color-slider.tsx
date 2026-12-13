@@ -54,7 +54,6 @@ export function ColorSliderTrack({ className, ...props }: SliderTrackProps) {
         "group/track relative col-span-2 rounded-none border-2 border-input bg-clip-padding",
         "orientation-horizontal:h-6 orientation-horizontal:w-full",
         "orientation-vertical:ms-[50%] orientation-vertical:h-56 orientation-vertical:w-6 orientation-vertical:-translate-x-[50%]",
-        "transition-[border-color,opacity] duration-90 ease-out",
         "hover:border-fg focus-within:border-fg",
         "in-data-[demo=hover]:border-fg in-data-[demo=focus]:border-fg",
         "group-disabled:cursor-not-allowed group-disabled:border-[color-mix(in_oklab,var(--input)_40%,var(--bg))] group-disabled:opacity-40",

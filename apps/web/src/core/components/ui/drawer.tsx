@@ -20,7 +20,7 @@ const DrawerRoot = motion.create(ModalPrimitive)
 const DrawerOverlay = motion.create(ModalOverlay)
 
 /** The expo ease, the only easing the system uses. */
-const SLAM = { duration: 0.34, ease: [0.16, 1, 0.3, 1] as const }
+const SLAM = { duration: 0.16, ease: [0.16, 1, 0.3, 1] as const }
 
 const Drawer = (props: DialogTriggerProps) => <DialogTrigger {...props} />
 
@@ -49,15 +49,15 @@ const DrawerContent = ({
   const onOpenChange = props.onOpenChange ?? state?.setOpen
   const reduced = useReducedMotion()
 
-  // The panel leans on the slash angle and shows the edge it came from.
+  // Show the anchored edge without moving text across the screen.
   const from =
     side === "left"
-      ? { x: "-100%", rotate: -16 }
+      ? { x: -6 }
       : side === "right"
-        ? { x: "100%", rotate: 16 }
+        ? { x: 6 }
         : side === "top"
-          ? { y: "-100%", rotate: 16 }
-          : { y: "100%", rotate: -16 }
+          ? { y: -6 }
+          : { y: 6 }
 
   return (
     <AnimatePresence>
@@ -97,8 +97,8 @@ const DrawerContent = ({
                 className
               )}
               initial={reduced ? { opacity: 1 } : { ...from, opacity: 0 }}
-              animate={{ x: 0, y: 0, rotate: 0, opacity: 1 }}
-              exit={reduced ? { opacity: 0 } : { ...from, opacity: 0 }}
+              animate={{ x: 0, y: 0, opacity: 1 }}
+              exit={reduced ? { opacity: 0 } : { ...from, opacity: 0, transition: { duration: 0.1 } }}
               drag={side === "left" || side === "right" ? "x" : "y"}
               whileDrag={{ cursor: "grabbing" }}
               dragConstraints={{
@@ -165,7 +165,7 @@ const DrawerHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
     <div
       slot="header"
       className={cn(
-        "border-rule flex flex-col gap-1 border-b-2 p-5 text-start",
+        "panel-heading relative border-rule flex flex-col gap-1 border-b-2 p-5 text-start",
         className
       )}
       {...props}

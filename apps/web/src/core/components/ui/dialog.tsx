@@ -41,7 +41,7 @@ const DialogHeader = ({ className, ...props }: DialogHeaderProps) => {
       data-slot="dialog-header"
       className={cn(
         // A hard rule closes the header, the way it closes a column on paper.
-        "border-rule relative space-y-2 border-b-2 p-(--gutter) pb-[calc(var(--gutter)---spacing(3))]",
+        "panel-heading border-rule relative space-y-2 border-b-2 p-(--gutter) pb-[calc(var(--gutter)---spacing(3))]",
         className
       )}
     >

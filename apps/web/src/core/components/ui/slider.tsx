@@ -59,8 +59,7 @@ export function SliderThumb({ className, ...props }: ComponentProps<typeof Primi
   return (
     <PrimitiveSliderThumb
       className={cx(
-        "bracket top-[50%] left-[50%] size-5 border-[3px] border-fg bg-bg outline-hidden",
-        "transition-[background-color,box-shadow] duration-90 ease-out",
+        "touch-target bracket top-[50%] left-[50%] size-5 border-[3px] border-fg bg-bg outline-hidden",
         "hover:inset-ring-2 hover:inset-ring-fg in-data-[demo=hover]:inset-ring-2 in-data-[demo=hover]:inset-ring-fg",
         "dragging:bg-fg in-data-[demo=pressed]:bg-fg",
         "disabled:border-[color-mix(in_oklab,var(--fg)_40%,var(--bg))] disabled:inset-ring-0",

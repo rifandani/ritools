@@ -36,12 +36,12 @@ interface SheetContentProps
  * the system draws.
  */
 const sideVariants: Record<string, string> = {
-  top: "inset-x-0 top-0 border-t-0 [--slam-y:-32px] [--slam-r:calc(var(--angle-slash)*1)]",
+  top: "inset-x-0 top-0 border-t-0 border-b-4 border-b-primary [--slam-y:-6px]",
   bottom:
-    "inset-x-0 bottom-0 border-b-0 [--slam-y:32px] [--slam-r:calc(var(--angle-slash)*-1)]",
-  left: "inset-y-0 left-0 h-auto w-3/4 overflow-y-auto border-l-0 sm:max-w-80 [--slam-x:-32px] [--slam-r:calc(var(--angle-slash)*-1)]",
+    "inset-x-0 bottom-0 border-b-0 border-t-4 border-t-primary [--slam-y:6px]",
+  left: "inset-y-0 left-0 h-auto w-3/4 overflow-y-auto border-l-0 border-r-4 border-r-primary sm:max-w-80 [--slam-x:-6px]",
   right:
-    "inset-y-0 right-0 h-auto w-3/4 overflow-y-auto border-r-0 sm:max-w-80 [--slam-x:32px] [--slam-r:calc(var(--angle-slash)*1)]",
+    "inset-y-0 right-0 h-auto w-3/4 overflow-y-auto border-r-0 border-l-4 border-l-primary sm:max-w-80 [--slam-x:6px]",
 }
 
 const floatVariants: Record<string, string> = {
@@ -85,7 +85,7 @@ const SheetContent = ({
           "[--visual-viewport-vertical-padding:16px]",
           sideVariants[side],
           floatVariants[side],
-          // The panel slams in on the slash angle and shows where it came from.
+          // The frame enters from its anchored edge.
           "entering:animate-note-slam exiting:animate-note-unpin",
           className
         )}

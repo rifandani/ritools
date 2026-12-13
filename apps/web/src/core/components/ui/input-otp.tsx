@@ -59,9 +59,8 @@ export function InputOTPSlot({
       data-active={isActive}
       className={cn(
         "num relative flex size-11 items-center justify-center border-2 border-input bg-(--control-bg,transparent) font-semibold text-fg text-lg sm:size-10 sm:text-base",
-        "transition-[border-color,box-shadow] duration-100",
         // The active slot prints a doubled ink rule above its neighbors.
-        "data-[active=true]:z-10 data-[active=true]:border-fg data-[active=true]:inset-ring-2 data-[active=true]:inset-ring-fg",
+        "data-[active=true]:border-b-4 data-[active=true]:z-10 data-[active=true]:border-fg data-[active=true]:inset-ring-2 data-[active=true]:inset-ring-fg",
         "aria-invalid:z-[5] aria-invalid:border-danger aria-invalid:inset-ring-2 aria-invalid:inset-ring-danger",
         "group-has-disabled/otp:border-[color-mix(in_oklab,var(--input)_40%,var(--bg))] group-has-disabled/otp:text-muted-fg",
         "forced-colors:data-[active=true]:border-[Highlight]",

@@ -146,7 +146,7 @@ keyboard operation, save safety, exports, or accessibility conformance.
 
 The existing documents have older statements: `PRODUCT.md` lists Quill as
 pending. `DESIGN.md` describes the current side rail and breadcrumb shell, but
-its Navigation section also describes an older red navbar. Its width text
+the Navbar component is separate from the page banner. Its width text
 lists full-width Tool desks, then later limits that exception to Squeeze.
 These statements were not changed by this surface brief.
 

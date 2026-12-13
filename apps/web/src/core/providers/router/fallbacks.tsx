@@ -40,19 +40,19 @@ const FallbackPoster = ({
   message: string;
   action: ReactNode;
 }) => (
-  <div className="flex min-h-[calc(100svh-4rem)] flex-col justify-center px-4 py-16 sm:px-10 lg:px-16">
+  <div className="poster-field flex min-h-[calc(100svh-4rem)] flex-col justify-center px-4 py-16 sm:px-10 lg:px-16">
     <div className="flex max-w-3xl flex-col items-start">
       <p
         aria-hidden
-        className="num text-fg text-[clamp(6.5rem,28vw,15rem)] leading-[0.82] font-extrabold"
+        className="poster-number num text-[clamp(5rem,24vw,13rem)] leading-[0.82] font-extrabold"
       >
         {code}
       </p>
       <span
         aria-hidden
-        className="bg-primary mt-5 mb-8 block h-3 w-44 -skew-x-16"
+        className="poster-slash bg-primary mt-7 mb-8 block h-3 w-44"
       />
-      <h1 className="font-display text-[clamp(2rem,6vw,3.25rem)] leading-none font-black tracking-[0.01em] uppercase [font-stretch:75%]">
+      <h1 className="font-display text-[clamp(2rem,6vw,3.25rem)] leading-none font-black tracking-[0.01em] [overflow-wrap:anywhere] uppercase [font-stretch:75%]">
         {title}
       </h1>
       <p className="text-muted-fg mt-4 max-w-[52ch] text-lg/7">{message}</p>
@@ -103,7 +103,7 @@ export const NotFoundRoute = () => {
   return (
     <FallbackPoster
       action={
-        <Link className="text-lg" href="/">
+        <Link className="inline-flex min-h-11 items-center text-lg" href="/">
           {t("backTo", {
             target: t("title"),
           })}

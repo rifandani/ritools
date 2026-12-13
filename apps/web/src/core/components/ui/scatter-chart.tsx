@@ -174,7 +174,7 @@ export function ScatterChart({
 
   return (
     <Chart config={config} data={data as unknown as Record<string, any>[]} dataKey={xKey} {...props}>
-      {({ reduceMotion, selectedLegend }) => (
+      {({ selectedLegend }) => (
         <ScatterChartPrimitive
           data={data as unknown as Record<string, any>[]}
           margin={{ bottom: 0, left: 5, right: 12, top: 5 }}
@@ -221,7 +221,7 @@ export function ScatterChart({
               <Scatter
                 data={pointsByGroup.get(group) ?? []}
                 fill={color}
-                isAnimationActive={!reduceMotion}
+                isAnimationActive={false}
                 key={group}
                 name={group}
                 shape={(marker: ScatterPointItem) => (

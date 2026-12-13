@@ -68,7 +68,7 @@ const SidebarBrand = ({
       collapsed && "justify-center"
     )}
     compact={collapsed}
-    ground="auto"
+    ground="red"
     leading={
       <img
         alt=""
@@ -95,10 +95,8 @@ const ToolRow = ({
   <LinkPrimitive
     aria-current={isCurrent ? "page" : undefined}
     className={cn(
-      "bracket text-muted-fg relative flex min-w-0 items-center px-2 py-2 ps-9 text-[0.9375rem]/5 font-medium no-underline outline-hidden transition-colors",
-      "data-hovered:bg-muted data-hovered:text-fg",
-      "data-pressed:bg-fg data-pressed:text-bg",
-      isCurrent && "text-fg font-bold"
+      "shell-command bracket relative flex min-w-0 items-center px-2 py-2 ps-9 text-[0.9375rem]/5 font-medium no-underline outline-hidden after:inset-0 after:border-current pointer-coarse:min-h-11",
+      isCurrent && "font-bold"
     )}
     href={tool.path}
     onPress={onNavigate}
@@ -106,7 +104,7 @@ const ToolRow = ({
     <span
       aria-hidden="true"
       className={cn(
-        "bg-primary pointer-events-none absolute start-5 top-1/2 size-2 -translate-y-1/2",
+        "pointer-events-none absolute start-4 top-1/2 h-7 w-1 -translate-y-1/2 bg-current [clip-path:polygon(0_0,100%_50%,0_100%)]",
         isCurrent ? "opacity-100" : "opacity-0"
       )}
     />
@@ -128,7 +126,7 @@ const GroupTrigger = ({
     <Heading level={3}>
       <ButtonPrimitive
         className={cn(
-          "bracket text-muted-fg relative flex w-full items-center gap-2.5 px-2 py-2 text-start text-[0.8125rem]/4 font-bold tracking-[0.07em] uppercase [font-stretch:87.5%] outline-hidden transition-colors",
+          "bracket text-muted-fg relative flex w-full items-center gap-2.5 px-2 py-2 text-start text-[0.8125rem]/4 font-bold tracking-[0.07em] uppercase [font-stretch:87.5%] outline-hidden pointer-coarse:min-h-11",
           "data-hovered:bg-muted data-hovered:text-fg",
           "data-pressed:bg-fg data-pressed:text-bg",
           state?.isExpanded && "text-fg"
@@ -168,7 +166,7 @@ const ToolGroupDisclosure = ({
   return (
     <Disclosure className="w-full" id={group}>
       <GroupTrigger icon={icon} label={label} />
-      <DisclosurePanel className="h-(--disclosure-panel-height) overflow-clip transition-[height] duration-200">
+      <DisclosurePanel className="h-(--disclosure-panel-height) overflow-clip">
         <ul className="flex flex-col gap-0.5 pt-0.5">
           {tools.map((tool) => (
             <li key={tool.path}>
@@ -199,7 +197,7 @@ const SidebarBody = ({
     <div className="flex h-full min-h-0 flex-col">
       <div
         className={cn(
-          "border-rule flex h-16 shrink-0 items-center border-b-2",
+          "ground-red border-ink flex h-16 shrink-0 items-center border-b-2",
           collapsed ? "justify-center px-2" : "px-4"
         )}
       >
@@ -283,7 +281,9 @@ const ShellBreadcrumbs = () => {
           {page}
         </BreadcrumbsItem>
       ) : (
-        <BreadcrumbsItem className="min-w-0 truncate">{page}</BreadcrumbsItem>
+        <BreadcrumbsItem className="min-w-0 [overflow-wrap:anywhere]">
+          {page}
+        </BreadcrumbsItem>
       )}
     </Breadcrumbs>
   );
@@ -404,7 +404,7 @@ export const AppShell = ({ defaultOpen, children }: AppShellProps) => {
     <div className="bg-bg text-fg flex min-h-svh">
       <aside
         className={cn(
-          "border-rule bg-bg text-fg sticky top-0 z-20 hidden h-svh shrink-0 flex-col overflow-hidden border-r-2 transition-[width] duration-200 ease-linear md:flex",
+          "border-rule bg-bg text-fg sticky top-0 z-20 hidden h-svh shrink-0 flex-col overflow-hidden border-r-2 md:flex",
           open ? "w-70" : "w-15"
         )}
         data-state={open ? "expanded" : "collapsed"}
@@ -414,7 +414,7 @@ export const AppShell = ({ defaultOpen, children }: AppShellProps) => {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="border-rule bg-bg text-fg sticky top-0 z-30 flex min-h-16 items-center gap-2 border-b-2 px-4 py-2.5 sm:gap-4 sm:px-6">
+        <header className="shell-banner border-rule bg-bg text-fg sticky top-0 z-30 flex min-h-16 items-center gap-2 border-b-2 px-4 py-2.5 sm:gap-4 sm:px-6">
           <Button
             aria-controls={isMobile ? undefined : "app-sidebar"}
             aria-expanded={isMobile ? mobileOpen : open}

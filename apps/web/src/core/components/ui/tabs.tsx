@@ -112,13 +112,13 @@ const Tab = ({ className, ref, ...props }: TabProps) => {
       data-slot="tab"
       ref={ref}
       className={cx(
-        "group/tab mark relative flex cursor-default items-center whitespace-nowrap outline-hidden transition",
+        "group/tab mark relative flex cursor-default items-center min-w-0 [overflow-wrap:anywhere] outline-hidden",
         // The tab is a printed mark: muted at rest, ink on hover, solid when
         // pressed or current, struck when disabled.
         "[--mark-line:transparent] [--mark-weight:0px] [--mark-ink:var(--muted-fg)] [--mark-hover-ink:var(--fg)] [--mark-hover-line:var(--fg)] [--mark-fill:var(--fg)] [--mark-on-fill:var(--bg)] [--mark-foot:transparent]",
         orientation === "horizontal" ? "px-3 py-2" : "w-full justify-start px-3 py-2",
         "font-semibold text-sm/6",
-        "data-selected:font-bold",
+        "data-selected:font-bold after:inset-0 after:border-current",
         "*:[svg]:-ms-0.5 *:[svg]:me-2 *:[svg]:size-4 *:[svg]:shrink-0 *:[svg]:self-center *:[svg]:text-muted-fg",
         "href" in props ? "cursor-pointer" : "cursor-default",
         className
@@ -135,8 +135,8 @@ const Tab = ({ className, ref, ...props }: TabProps) => {
                 // stroke slides down the rail.
                 "absolute bg-primary will-change-transform",
                 orientation === "horizontal"
-                  ? "inset-e-3 start-3 -bottom-[2px] h-1 motion-safe:transition-[translate,width] duration-500"
-                  : "-start-[2px] top-2 bottom-2 w-1 motion-safe:transition-[translate,height] duration-500"
+                  ? "inset-e-3 start-3 -bottom-[2px] h-1 motion-safe:transition-transform duration-[var(--motion-cursor)]"
+                  : "-start-[2px] top-2 bottom-2 w-1 motion-safe:transition-transform duration-[var(--motion-cursor)]"
               )}
             />
           )}

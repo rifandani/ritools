@@ -63,7 +63,7 @@ export function MeterTrack({ className, ...props }: React.ComponentProps<"div">)
       <div className="absolute inset-0.5">
         <div
           data-slot="meter-fill"
-          className="h-full rounded-none transition-[width] duration-200 ease-linear will-change-[width] motion-reduce:transition-none forced-colors:bg-[Highlight]"
+          className="h-full rounded-none forced-colors:bg-[Highlight]"
           style={{ width: `${percentage}%`, backgroundColor: color ?? "var(--fg)" }}
         />
       </div>

@@ -7,7 +7,7 @@ const buttonGroupStyles = tv({
   base: [
     // Joined marks: each one overlaps the one before it by its own rule
     // weight, so a shared edge prints once. The mark you touch prints on top.
-    "isolate flex w-fit max-w-full items-stretch has-[>[data-slot=button-group]]:gap-2",
+    "isolate flex w-fit *:min-w-0 max-w-full items-stretch has-[>[data-slot=button-group]]:gap-2",
     "*:data-hovered:z-10 *:data-pressed:z-10 *:data-focus-visible:z-20 *:focus-visible:z-20",
     "[&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
   ],

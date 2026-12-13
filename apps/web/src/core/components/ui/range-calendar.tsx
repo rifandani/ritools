@@ -25,7 +25,7 @@ const rangeCellStyles = tv({
   base: [
     "relative flex size-11 cursor-default items-center justify-center border-2 border-transparent bg-no-repeat [background-origin:border-box] outline-hidden sm:size-9",
     "num text-base text-fg sm:text-sm",
-    "transition-[background-color,color,border-color,translate] duration-90 ease-out",
+    "pointer-coarse:size-11",
     "data-focus-visible:z-10",
     "forced-colors:text-[ButtonText]",
   ],

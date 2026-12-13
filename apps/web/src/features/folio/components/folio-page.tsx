@@ -149,7 +149,7 @@ export const FolioPage = () => {
     <Container className="flex max-w-none min-w-0 flex-col gap-6 py-10 [&_button]:min-h-11">
       <section
         aria-label={t("folioChoose")}
-        className={`border-input bracket flex min-h-52 min-w-0 flex-col items-center justify-center gap-3 border-2 px-6 py-8 text-center ${dragging ? "bg-wash-red" : ""}`}
+        className={`border-input bracket relative flex min-h-52 min-w-0 flex-col items-center justify-center gap-3 border-2 px-6 py-8 text-center ${dragging ? "bg-wash-red" : ""}`}
         onDragLeave={() => setDragging(false)}
         onDragOver={(event) => {
           event.preventDefault();

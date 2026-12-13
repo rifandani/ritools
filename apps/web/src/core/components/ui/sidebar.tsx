@@ -245,7 +245,7 @@ const Sidebar = ({
         className={cn([
           "w-(--sidebar-width) group-data-[collapsible=hidden]:w-0",
           "group-data-[side=right]:-rotate-180",
-          "relative h-svh bg-transparent transition-[width] duration-200 ease-linear",
+          "relative h-svh bg-transparent",
           intent === "default" && "group-data-[collapsible=dock]:w-(--sidebar-width-dock)",
           intent === "float" &&
             "group-data-[collapsible=dock]:w-[calc(var(--sidebar-width-dock)+(--spacing(4)))]",
@@ -258,7 +258,6 @@ const Sidebar = ({
         className={cn(
           // The ink rail (`ground-ink`): stock controls on it turn to paper.
           "ground-ink fixed inset-y-0 z-10 hidden w-(--sidebar-width) not-has-data-[slot=sidebar-footer]:pb-2 md:flex",
-          "transition-[left,right,width] duration-200 ease-linear",
           side === "left" && "left-0 group-data-[collapsible=hidden]:-left-(--sidebar-width)",
           side === "right" && "right-0 group-data-[collapsible=hidden]:-right-(--sidebar-width)",
           intent === "float" &&
@@ -414,7 +413,7 @@ const SidebarSection = ({ className, ...props }: SidebarSectionProps) => {
  * bracket. `[data-demo]` forces a state for the Component Catalog.
  */
 const railRow = [
-  "bracket relative min-w-0 items-center px-2 py-2 text-start font-medium text-[0.9375rem]/5 text-muted-fg no-underline outline-0 transition-colors duration-150",
+  "rail-command bracket relative min-w-0 items-center px-2 py-2 text-start font-medium text-[0.9375rem]/5 text-muted-fg no-underline outline-0",
   "[&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-current **:[svg]:shrink-0",
   "data-hovered:bg-carbon-raised data-hovered:text-fg in-data-[demo=hover]:bg-carbon-raised in-data-[demo=hover]:text-fg",
   "data-pressed:bg-fg data-pressed:text-bg in-data-[demo=pressed]:bg-fg in-data-[demo=pressed]:text-bg",
@@ -633,7 +632,7 @@ const SidebarDisclosurePanel = ({ className, ...props }: DisclosurePanelProps) =
     <DisclosurePanel
       data-slot="sidebar-disclosure-panel"
       className={cx(
-        "h-(--disclosure-panel-height) overflow-clip transition-[height] duration-200",
+        "h-(--disclosure-panel-height) overflow-clip",
         className
       )}
       {...props}
@@ -713,7 +712,7 @@ const SidebarRail = ({ className, ref, ...props }: React.ComponentProps<"button"
       tabIndex={-1}
       onClick={toggleSidebar}
       className={cn(
-        "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 outline-hidden transition-all ease-linear after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 hover:after:bg-rule group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex",
+        "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 outline-hidden after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 hover:after:bg-rule group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex",
         "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
         "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
         "group-data-[collapsible=hidden]:translate-x-0 group-data-[collapsible=hidden]:hover:bg-carbon-raised group-data-[collapsible=hidden]:after:left-full",
@@ -738,7 +737,7 @@ function SidebarLabel({ className, ref, ...props }: React.ComponentProps<"span">
         ref={ref}
         className={cn(
           // On a phone an inline dock still hides its labels.
-          "col-start-2 truncate pe-6 outline-hidden in-[[data-collapsible=none][data-state=collapsed]]:hidden",
+          "col-start-2 min-w-0 [overflow-wrap:anywhere] pe-6 outline-hidden in-[[data-collapsible=none][data-state=collapsed]]:hidden",
           className
         )}
         {...props}
@@ -887,7 +886,7 @@ function SidebarTreeLabel({ className, ...props }: React.ComponentProps<"span">)
   return (
     <span
       data-slot="sidebar-label"
-      className={cn("col-start-2 truncate pe-6 outline-hidden", className)}
+      className={cn("col-start-2 min-w-0 [overflow-wrap:anywhere] pe-6 outline-hidden", className)}
       {...props}
     />
   )

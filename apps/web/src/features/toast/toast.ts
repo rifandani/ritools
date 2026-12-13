@@ -15,7 +15,8 @@ const toastClassNames: ToastClassnames = {
   toast:
     "pointer-events-auto relative grid w-full! grid-cols-[minmax(0,1fr)_auto] items-start gap-y-2 border-2 border-rule bg-overlay p-3 text-overlay-fg has-[>[data-close-button]]:gap-x-3 sm:p-4",
   content: "col-start-1 row-start-1 min-w-0",
-  title: "text-sm/5 font-bold tracking-[0.05em] uppercase [font-stretch:87.5%]",
+  title:
+    "border-current border-b-2 pb-1 [overflow-wrap:anywhere] text-sm/5 font-bold tracking-[0.05em] uppercase [font-stretch:87.5%]",
   description: "mt-1 text-sm/6 text-pretty",
   // The default Sonner glyphs are round. The words carry the state instead.
   icon: "hidden",
@@ -23,7 +24,7 @@ const toastClassNames: ToastClassnames = {
   // not on top of the words, so a long title never runs under it. The `!`
   // weights keep Sonner's dark theme from painting a black chip behind it.
   closeButton:
-    "bracket relative col-start-2 row-start-1 grid size-8 shrink-0 cursor-pointer place-content-center border-2 border-transparent! bg-transparent! text-muted-fg! outline-hidden hover:border-current! hover:text-fg! focus-visible:text-fg! active:bg-fg! active:text-bg!",
+    "bracket relative col-start-2 row-start-1 grid size-8 pointer-coarse:size-11 shrink-0 cursor-pointer place-content-center border-2 border-transparent! bg-transparent! text-muted-fg! outline-hidden hover:border-current! hover:text-fg! focus-visible:text-fg! active:bg-fg! active:text-bg!",
   // Sonner's action and cancel are plain buttons, so they take the mark
   // states through native pseudo-classes instead of React Aria data.
   actionButton:

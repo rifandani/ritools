@@ -76,10 +76,8 @@
   --drop-shadow-xl: 0 0 #0000;
   --drop-shadow-2xl: 0 0 #0000;
 
-  /*
-   * The two diagonals. Every diagonal in the UI uses one of them:
-   * tilt is a rotation, slash is a lean from vertical (skewX or a cut).
-   */
+  /* Display angles apply only to the frame or an accent letter. */
+  --angle-display: 8deg;
   --angle-tilt: 4deg;
   --angle-slash: 16deg;
   /* tan(16deg): horizontal run of a slash cut per unit of height. */
@@ -87,40 +85,38 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --animate-loader-run: loader-run 0.9s linear infinite;
-  --animate-loader-blink: loader-blink 0.8s steps(1, end) infinite;
-  --animate-note-drop: note-drop 280ms var(--ease-out-expo) both;
-  --animate-note-lift: note-lift 140ms ease-in both;
-  --animate-note-slam: note-slam 340ms var(--ease-out-expo) both;
-  --animate-note-unpin: note-unpin 180ms ease-in both;
-  --animate-note-tip: note-tip 200ms var(--ease-out-expo) both;
-  --animate-note-untip: note-untip 140ms ease-in both;
+  --animate-loader-run: loader-run 1.2s steps(4, end) 4;
+  --animate-loader-blink: loader-blink 900ms ease-in-out 5;
+  --animate-note-drop: note-drop var(--motion-enter) var(--ease-out-expo) both;
+  --animate-note-lift: note-lift var(--motion-exit) ease-in both;
+  --animate-note-slam: note-slam var(--motion-enter) var(--ease-out-expo) both;
+  --animate-note-unpin: note-unpin var(--motion-exit) ease-in both;
+  --animate-note-tip: note-tip var(--motion-enter) var(--ease-out-expo) both;
+  --animate-note-untip: note-untip var(--motion-exit) ease-in both;
   --animate-stamp-press: stamp-press 320ms var(--ease-out-expo) 80ms both;
   --animate-rule-print: rule-print 420ms var(--ease-out-expo) 160ms both;
-  --animate-num-land: num-land 220ms var(--ease-out-expo) 300ms both;
 
   @keyframes loader-run {
     to {
-      stroke-dashoffset: -72;
+      transform: rotate(360deg);
     }
   }
   @keyframes loader-blink {
     0% {
       opacity: 1;
     }
-    25% {
-      opacity: 0.22;
+    50% {
+      transform: translateY(-2px);
+      opacity: 0.4;
     }
   }
   @keyframes note-drop {
     from {
       opacity: 0;
-      clip-path: inset(0 0 100% 0);
-      transform: translateY(-6px) rotate(calc(var(--angle-tilt) * -1));
+      transform: translateY(-6px);
     }
     to {
       opacity: 1;
-      clip-path: inset(0);
       transform: none;
     }
   }
@@ -130,16 +126,10 @@
       transform: translateY(-4px);
     }
   }
-  /*
-   * A panel that slams into place. It comes from one side, leaning on the
-   * slash angle, and it straightens as it lands. The direction and the lean
-   * are set per overlay, so every panel shows where it came from.
-   */
   @keyframes note-slam {
     from {
       opacity: 0;
-      transform: translate(var(--slam-x, 0px), var(--slam-y, 0px))
-        rotate(var(--slam-r, 0deg));
+      transform: translate(var(--slam-x, 0px), var(--slam-y, 0px));
     }
     to {
       opacity: 1;
@@ -153,16 +143,14 @@
     }
     to {
       opacity: 0;
-      transform: translate(var(--slam-x, 0px), var(--slam-y, 0px))
-        rotate(var(--slam-r, 0deg));
+      transform: translate(var(--slam-x, 0px), var(--slam-y, 0px));
     }
   }
   /* A small note that drops toward its trigger, from the side it sits on. */
   @keyframes note-tip {
     from {
       opacity: 0;
-      transform: translate(var(--tip-x, 0px), var(--tip-y, 0px))
-        rotate(calc(var(--angle-tilt) * -1));
+      transform: translate(var(--tip-x, 0px), var(--tip-y, 0px));
     }
     to {
       opacity: 1;
@@ -176,8 +164,7 @@
     }
     to {
       opacity: 0;
-      transform: translate(var(--tip-x, 0px), var(--tip-y, 0px))
-        rotate(calc(var(--angle-tilt) * -1));
+      transform: translate(var(--tip-x, 0px), var(--tip-y, 0px));
     }
   }
   /*
@@ -201,16 +188,6 @@
     }
     to {
       transform: scaleX(1);
-    }
-  }
-  @keyframes num-land {
-    from {
-      opacity: 0;
-      transform: translateY(-2px) scale(1.2);
-    }
-    to {
-      opacity: 1;
-      transform: none;
     }
   }
 }
@@ -303,6 +280,15 @@
  * own hues and never borrow the brand red.
  */
 :root {
+  --backing: 2px;
+  --backing-poster: 4px;
+  --motion-cursor: 80ms;
+  --motion-press: 60ms;
+  --motion-release: 90ms;
+  --motion-enter: 160ms;
+  --motion-exit: 100ms;
+  --motion-wipe: 180ms;
+  --motion-success: 220ms;
   --red: #d7001a;
   --ink: #0b0b0b;
   --paper: #f6f4ef;
@@ -624,13 +610,15 @@
     letter-spacing: 0.05em;
     text-transform: uppercase;
     font-stretch: 87.5%;
+    min-height: 44px;
     transform: translateY(-200%);
   }
 
   .skip-link:focus-visible {
     outline: none;
     transform: none;
-    box-shadow: inset 0 -4px 0 var(--red);
+    box-shadow: inset 0 -4px 0 var(--primary);
+    outline: 3px solid var(--fg);
   }
 
   .mark {
@@ -642,17 +630,13 @@
     --mark-on-fill: var(--bg);
     --mark-hover-line: var(--mark-line);
     --mark-weight: 2px;
-    --mark-foot: var(--red);
+    --mark-foot: var(--primary);
+    transition: transform var(--motion-release) ease-out;
     --mark-foot-weight: 4px;
     position: relative;
     border: var(--mark-weight) solid var(--mark-line);
     background-color: var(--mark-rest);
     color: var(--mark-ink);
-    transition:
-      background-color 90ms ease-out,
-      color 90ms ease-out,
-      box-shadow 140ms var(--ease-out-expo),
-      translate 90ms ease-out;
   }
 
   .mark:where([data-hovered], [data-demo="hover"] *) {
@@ -683,7 +667,8 @@
     background-color: var(--mark-fill);
     color: var(--mark-on-fill);
     box-shadow: none;
-    translate: 0 1px;
+    transform: translateY(1px);
+    transition-duration: var(--motion-press);
   }
 
   .mark:where([data-disabled], [data-demo="disabled"] *) {
@@ -796,7 +781,7 @@
       [data-demo="focus"] *
     )::after {
     opacity: 1;
-    animation: bracket-in 260ms var(--ease-out-expo);
+    animation: bracket-in var(--motion-cursor) var(--ease-out-expo);
   }
 
   @keyframes bracket-in {
@@ -861,10 +846,6 @@
     text-decoration-skip-ink: none;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-    transition:
-      box-shadow 240ms var(--ease-out-expo),
-      color 120ms ease-out,
-      text-decoration-color 120ms ease-out;
   }
 
   .ink-link:where(
@@ -874,8 +855,10 @@
     [data-demo="pressed"] *
   ) {
     color: var(--primary-fg);
-    text-decoration-color: transparent;
-    box-shadow: inset 0 -1.3em 0 var(--primary);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.1em;
+    background-color: var(--primary);
   }
 
   .ink-link:where([data-disabled], [data-demo="disabled"] *) {
@@ -908,10 +891,6 @@
     border: 2px solid var(--well-line);
     background-color: var(--control-bg, transparent);
     color: var(--fg);
-    transition:
-      border-color 90ms ease-out,
-      background-color 90ms ease-out,
-      box-shadow 140ms var(--ease-out-expo);
   }
 
   .well:where(
@@ -1025,6 +1004,8 @@
   }
 
   .wordmark-slash {
+    display: inline-block;
+    transform: scaleY(1.18);
     color: var(--wordmark-slash);
   }
 
@@ -1065,6 +1046,26 @@
     white-space: nowrap;
   }
 
+  .ransom-word[data-backed] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ransom-word[data-backed]::before {
+    content: "";
+    position: absolute;
+    inset: 9% 0 5%;
+    z-index: -1;
+    background: var(--rule);
+    transform: translate(var(--backing), var(--backing))
+      skewX(calc(-1 * var(--angle-display)));
+    pointer-events: none;
+  }
+
+  [data-ransom="waiting"] .ransom-word::before {
+    visibility: hidden;
+  }
+
   .ransom-chip {
     display: inline-block;
     padding: 0.04em 0.11em 0.02em;
@@ -1073,8 +1074,8 @@
     color: var(--chip-fg);
     box-shadow: 0 0 0 1px var(--chip-edge);
     transform: translateY(var(--dy, 0)) rotate(var(--r, 0deg));
-    animation: ransom-in 560ms var(--ease-out-expo) both;
-    animation-delay: calc(var(--order, 0) * 26ms);
+    animation: ransom-in 260ms var(--ease-out-expo) both;
+    animation-delay: min(160ms, calc(var(--order, 0) * 16ms));
   }
 
   .ransom-chip[data-chip="white"] {
@@ -1148,7 +1149,7 @@
   from {
     opacity: 0;
     transform: translate(var(--sx, 0), var(--sy, 0)) rotate(var(--sr, 0deg))
-      scale(1.4);
+      scale(1.12);
   }
   45% {
     opacity: 1;
@@ -1170,6 +1171,7 @@
   *,
   ::before,
   ::after {
+    animation-delay: 0s !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
@@ -1187,8 +1189,7 @@
 /**
  * Theme sweep.
  *
- * `ThemeToggle` drives the View Transitions API by hand and animates a circular
- * `clip-path` on the new root snapshot. The browser's default for `root` is a
+ * `ThemeToggle` translates the new root snapshot over the old one. The browser's default for `root` is a
  * crossfade of both snapshots, which would wash the sweep out, so both
  * animations are dropped and the old page is held still underneath while the
  * new one is revealed over it.
@@ -1270,4 +1271,474 @@
 }
 [data-chart] .recharts-surface g:focus {
   outline: none;
+}
+
+/* The backing belongs to the frame. It cannot take a click or cover focus. */
+@layer components {
+  .print-plate {
+    isolation: isolate;
+  }
+
+  .print-plate::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--plate-edge, 2px));
+    z-index: -1;
+    pointer-events: none;
+    background: var(--plate-ink, var(--rule));
+    transform: translate(var(--backing), var(--backing));
+    clip-path: polygon(
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 calc(100% - var(--backing)),
+      calc(100% - var(--backing)) calc(100% - var(--backing)),
+      calc(100% - var(--backing)) 0
+    );
+  }
+
+  @media (forced-colors: active) {
+    :is(.mark, .ink-link, .bracket, .bracket-inside):is(
+      :focus-visible,
+      [data-focus-visible]
+    ) {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+}
+
+@layer components {
+  /* Two printed strips leave the middle transparent to the control.
+     Keep ::before available for the expanded square target on icon buttons. */
+  .primary-mark:not(
+      .rounded-full,
+      .touch-target,
+      [data-disabled],
+      [data-slot="button-group"] > *
+    )::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: calc(-1 * var(--mark-weight));
+    border-inline-end: var(--backing) solid var(--rule);
+    border-bottom: var(--backing) solid var(--rule);
+    transform: translate(var(--backing), var(--backing));
+    transition: transform var(--motion-release) ease-out;
+  }
+
+  .primary-mark:is([data-pressed], [data-demo="pressed"] *):not(
+      .touch-target
+    )::before {
+    transform: none;
+    transition-duration: var(--motion-press);
+  }
+
+  .primary-mark:not(
+      .rounded-full,
+      .touch-target,
+      [data-pressed],
+      [data-demo="pressed"] *
+    ):where([data-hovered], [data-demo="hover"] *):not([data-disabled]) {
+    background: var(--mark-fill);
+    color: var(--mark-on-fill);
+    box-shadow: inset 0 0 0 2px var(--mark-on-fill);
+  }
+
+  .command-strip {
+    border-block-start-width: 4px;
+    border-block-start-color: var(--primary);
+  }
+}
+
+@layer components {
+  /* The active edge sits inside the well. The bracket stays outside. */
+  .well:where(
+      :hover,
+      :focus-within,
+      [data-demo="hover"] *,
+      [data-demo="focus"] *
+    ):not(
+      [data-invalid] *,
+      [data-disabled] *,
+      :has(:disabled, [aria-invalid="true"])
+    )::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: auto auto -2px -2px;
+    width: min(32%, 4rem);
+    height: 4px;
+    background: var(--primary);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.15px) 100%, 0 100%);
+    transform-origin: left;
+    animation: rule-print var(--motion-cursor) ease-out;
+  }
+
+  .choice-control:not([data-disabled], [data-invalid]):is(
+      [data-hovered],
+      [data-focus-visible]
+    )
+    [data-slot="indicator"] {
+    outline: 2px solid var(--fg);
+    outline-offset: 1px;
+  }
+
+  .choice-control[data-selected]:not([data-disabled], [data-invalid])
+    [data-slot="control-label"] {
+    font-weight: 700;
+    text-decoration: underline 2px var(--primary);
+    text-underline-offset: 0.2em;
+  }
+
+  @media (pointer: coarse) {
+    .choice-control,
+    .well > :is(button, input, select) {
+      min-block-size: 44px;
+    }
+
+    .choice-control {
+      align-content: center;
+      align-items: center;
+      min-inline-size: 44px;
+    }
+  }
+}
+
+@layer components {
+  /* A wedge tracks the pointer. An independent inset outline tracks keys. */
+  .command-row:not([data-disabled]):is(
+      [data-hovered],
+      [data-focused],
+      [data-pressed],
+      [data-demo="hover"] *,
+      [data-demo="focus"] *
+    )::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    top: calc(50% - 14px);
+    height: 28px;
+    inset-inline-start: 0;
+    width: 4px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    animation: cursor-in var(--motion-cursor) ease-out;
+  }
+
+  @keyframes cursor-in {
+    from {
+      transform: translateX(-2px);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  .command-row[data-selected]:not([data-disabled]) {
+    box-shadow: inset 0 -3px 0 var(--primary);
+  }
+
+  .rail-command::before {
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  [data-slot="current-indicator"],
+  [data-slot="selected-indicator"] {
+    clip-path: polygon(1.15px 0, 100% 0, calc(100% - 1.15px) 100%, 0 100%);
+  }
+
+  @media (pointer: coarse) {
+    .command-row,
+    .rail-command,
+    [data-slot="navbar-item"] {
+      min-block-size: 44px;
+    }
+  }
+}
+
+@layer components {
+  .panel-heading::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 6px;
+    width: min(38%, 9rem);
+    background: var(--primary);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.72px) 100%, 0 100%);
+    pointer-events: none;
+  }
+
+  [data-slot="progress-content"],
+  [data-slot="meter-fill"] {
+    box-shadow: inset -2px 0 0 var(--rule);
+  }
+}
+
+@layer components {
+  [data-slot="calendar-header"]::after,
+  [data-slot="card-header"]::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    background: var(--primary);
+    clip-path: polygon(1.15px 0, 100% 0, calc(100% - 1.15px) 100%, 0 100%);
+    height: 4px;
+    width: 2.75rem;
+  }
+
+  [data-slot="card-header"]::before {
+    inset: calc(-1 * var(--gutter)) auto auto var(--gutter);
+  }
+
+  [data-slot="calendar-header"]::after {
+    inset: auto auto -2px 0;
+  }
+
+  [data-slot="table-row"]:is([data-hovered], [data-selected], [data-pressed])
+    > [data-slot="table-cell"]:first-child {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 3px 60%;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+}
+
+/* Legend buttons are native elements. They do not set React Aria state attributes. */
+[data-chart] :focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+
+[data-chart] button:focus-visible {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  outline-color: currentColor;
+}
+
+@layer components {
+  .ground-red
+    .ink-link:has([data-slot="wordmark"]):is([data-hovered], [data-pressed]) {
+    background: var(--ink);
+  }
+
+  .ground-red .ink-link:is([data-hovered], [data-pressed]) .wordmark-slash {
+    color: var(--white);
+  }
+
+  .shell-command {
+    color: var(--muted-fg);
+  }
+
+  .shell-command:is([aria-current="page"], [data-hovered], [data-pressed]) {
+    color: var(--bg);
+    background-color: var(--fg);
+  }
+
+  .shell-command[aria-current="page"] {
+    background-color: var(--primary);
+    color: var(--primary-fg);
+  }
+
+  .shell-command[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 0.65rem;
+    background: var(--bg);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  .shell-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(17%, 11rem);
+    background:
+      radial-gradient(var(--bg) 1px, transparent 1.25px) 0 0 / 5px 5px,
+      var(--primary);
+    clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+
+  @media (width < 64rem) {
+    .shell-banner::after {
+      display: none;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .shell-banner {
+      padding-inline-end: min(19%, 13rem);
+    }
+  }
+
+  /* The title stays level. Only its two pieces of stock lean. */
+  .catalog-poster {
+    isolation: isolate;
+    position: relative;
+    align-items: flex-start;
+  }
+
+  .catalog-poster h1 {
+    position: relative;
+    isolation: isolate;
+    max-width: 100%;
+    padding: 0.14em 0.25em 0.19em;
+    color: var(--bg);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .catalog-poster h1::before,
+  .catalog-poster h1::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fg);
+    transform: skewX(calc(-1 * var(--angle-display)));
+  }
+
+  .catalog-poster h1::before {
+    z-index: -2;
+    background: var(--red);
+    transform: translate(var(--backing-poster), var(--backing-poster))
+      skewX(var(--angle-display));
+  }
+
+  .poster-field {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  @media (width >= 72rem) {
+    .poster-field::before,
+    .catalog-poster::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 24%;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(var(--fg) 1.5px, transparent 1.75px) 0 0 / 7px
+        7px;
+      clip-path: polygon(60% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .catalog-poster {
+      padding-inline-end: 24%;
+    }
+    .poster-field > div {
+      max-width: 72%;
+    }
+  }
+
+  .poster-number {
+    position: relative;
+    isolation: isolate;
+    color: var(--white);
+    padding: 0.28em 0.35em;
+  }
+
+  .poster-number::after {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background: var(--red);
+    clip-path: polygon(
+      0 22%,
+      17% 26%,
+      10% 0,
+      36% 17%,
+      47% 4%,
+      56% 17%,
+      86% 0,
+      80% 21%,
+      100% 11%,
+      92% 49%,
+      100% 79%,
+      81% 74%,
+      86% 100%,
+      61% 84%,
+      46% 98%,
+      36% 85%,
+      9% 100%,
+      15% 73%,
+      0 83%,
+      7% 52%
+    );
+  }
+
+  .poster-number::before {
+    content: "";
+    position: absolute;
+    inset: 14% 9%;
+    background: var(--ink);
+    z-index: -1;
+    transform: skewX(calc(-1 * var(--angle-display)));
+  }
+
+  .poster-slash {
+    transform: skewX(calc(-1 * var(--angle-slash)));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .success-landing {
+      animation: success-landing var(--motion-success) ease-out;
+    }
+    .poster-slash {
+      animation: slash-wipe var(--motion-wipe) ease-out;
+    }
+  }
+
+  @keyframes success-landing {
+    from {
+      transform: scale(1.06);
+    }
+    75% {
+      transform: scale(0.99);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slash-wipe {
+    from {
+      opacity: 0;
+      transform: translateX(-12px) skewX(-16deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) skewX(-16deg);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .poster-number {
+      clip-path: none;
+      color: CanvasText;
+    }
+    .poster-number::before,
+    .poster-number::after {
+      display: none;
+    }
+    .shell-command[aria-current="page"] {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .mark {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+.command-row:is([data-focus-visible], :focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }

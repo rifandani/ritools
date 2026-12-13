@@ -92,7 +92,7 @@ const ChoiceBox = <T extends object>({
  */
 const choiceBoxItemStyles = tv({
   base: [
-    "group mark rounded-none outline-hidden",
+    "group mark min-w-0 [overflow-wrap:anywhere] rounded-none outline-hidden",
     "[--mark-fill:var(--fg)] [--mark-hover-line:var(--fg)] [--mark-line:var(--input)]",
     "p-(--gutter) **:data-[slot=label]:font-semibold",
     "**:data-[slot=avatar]:row-span-2 **:data-[slot=avatar]:mt-0.5 **:data-[slot=avatar]:shrink-0",

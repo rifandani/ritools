@@ -45,7 +45,7 @@ const Block = ({
           role="button"
           tabIndex={0}
           aria-label={tooltip ?? "Show status"}
-          className="size-full overflow-hidden"
+          className="size-full overflow-hidden focus-visible:outline-2 focus-visible:outline-fg focus-visible:outline-offset-2 pointer-coarse:min-w-11"
         >
           {plate}
         </div>
@@ -79,7 +79,7 @@ const Tracker = ({
   return (
     <div
       ref={ref}
-      className={cn("group flex h-6 w-full items-center gap-0.5", className)}
+      className={cn("group flex h-6 w-full items-center gap-0.5 pointer-coarse:h-11 pointer-coarse:overflow-x-auto pointer-coarse:*:shrink-0 pointer-coarse:*:w-11", className)}
       {...props}
     >
       {data.map((props, index) => (

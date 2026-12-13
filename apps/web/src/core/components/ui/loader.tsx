@@ -26,42 +26,17 @@ const Ring = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
       strokeWidth="3"
       strokeDasharray="18 54"
       strokeLinecap="square"
-      className="animate-loader-run"
+      className="origin-center animate-loader-run motion-reduce:animate-none"
     />
   </svg>
 )
 
-/**
- * Four square blocks that light in turn, round the square. Nothing rotates, so
- * no diagonal appears; under reduced motion they hold their stepped shades.
- */
+/** Three cut strips keep their silhouette when motion stops. */
 const Spin = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
-  <svg className={cn("size-4", className)} viewBox="0 0 24 24" {...props} fill="var(--primary)">
-    <rect x="2" y="2" width="9" height="9" className="animate-loader-blink" />
-    <rect
-      x="13"
-      y="2"
-      width="9"
-      height="9"
-      opacity="0.7"
-      className="animate-loader-blink [animation-delay:0.2s]"
-    />
-    <rect
-      x="13"
-      y="13"
-      width="9"
-      height="9"
-      opacity="0.45"
-      className="animate-loader-blink [animation-delay:0.4s]"
-    />
-    <rect
-      x="2"
-      y="13"
-      width="9"
-      height="9"
-      opacity="0.25"
-      className="animate-loader-blink [animation-delay:0.6s]"
-    />
+  <svg className={cn("size-4", className)} viewBox="0 0 24 24" {...props} fill="var(--primary)" aria-hidden>
+    <path d="M5 5H9L5 19H1Z" className="animate-loader-blink" />
+    <path d="M12 5H16L12 19H8Z" className="animate-loader-blink [animation-delay:120ms]" />
+    <path d="M19 5H23L19 19H15Z" className="animate-loader-blink [animation-delay:240ms]" />
   </svg>
 )
 

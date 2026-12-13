@@ -47,7 +47,7 @@ const dateCellStyles = tv({
   base: [
     "relative flex size-11 cursor-default items-center justify-center border-2 border-transparent bg-no-repeat [background-origin:border-box] outline-hidden sm:size-9",
     "num text-base text-fg sm:text-sm",
-    "transition-[background-color,color,border-color,translate] duration-90 ease-out",
+    "pointer-coarse:size-11",
     "data-focus-visible:z-10",
     "forced-colors:text-[ButtonText]",
   ],
@@ -150,7 +150,7 @@ const CalendarHeader = ({ className, ...props }: React.ComponentProps<"header">)
     <header
       data-slot="calendar-header"
       className={cn(
-        "flex w-full items-center justify-between gap-1 pb-3",
+        "relative mb-2 flex w-full flex-wrap items-center justify-between gap-1 border-b-2 border-rule pb-2",
         // An invalid date is not an invalid month or year: the pickers keep their rule.
         "in-data-invalid:**:[.well]:shadow-none in-data-invalid:**:[.well]:[--well-line:var(--input)]",
         className

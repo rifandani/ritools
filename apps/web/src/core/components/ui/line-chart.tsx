@@ -129,7 +129,7 @@ export function LineChart({
 
   return (
     <Chart config={config} data={data} dataKey={dataKey} {...props}>
-      {({ reduceMotion, selectedLegend }) => (
+      {({ selectedLegend }) => (
         <LineChartPrimitive
           data={data}
           margin={{
@@ -194,7 +194,7 @@ export function LineChart({
                         index={index}
                       />
                     )}
-                    isAnimationActive={!reduceMotion}
+                    isAnimationActive={false}
                     key={category}
                     name={category}
                     stroke={color}

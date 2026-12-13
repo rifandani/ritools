@@ -7,7 +7,7 @@ const DescriptionList = ({ className, ref, ...props }: React.ComponentProps<"dl"
     <dl
       ref={ref}
       className={cn(
-        "grid grid-cols-1 text-sm/6 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]",
+        "grid grid-cols-1 [overflow-wrap:anywhere] text-sm/6 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]",
         className
       )}
       {...props}

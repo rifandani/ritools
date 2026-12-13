@@ -94,7 +94,7 @@ const PieChart = ({
 
   return (
     <Chart config={config} data={data} layout="radial" dataKey={dataKey} {...props}>
-      {({ chartId, reduceMotion, selectedLegend }) => (
+      {({ chartId, selectedLegend }) => (
         <PieChartPrimitive
           data={data}
           margin={{
@@ -115,7 +115,7 @@ const PieChart = ({
               dataKey={dataKey}
               endAngle={pieProps?.endAngle ?? -270}
               innerRadius={variant === "donut" ? "50%" : "0%"}
-              isAnimationActive={!reduceMotion}
+              isAnimationActive={false}
               name={nameKey}
               startAngle={pieProps?.startAngle ?? 90}
               {...pieProps}

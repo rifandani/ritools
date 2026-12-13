@@ -11,7 +11,7 @@ export const buttonStyles = tv({
   base: [
     // Printed marks (globals.css): outline at rest, solid when pressed, struck
     // through when disabled, a heavy bracket on focus.
-    "mark isolate inline-flex items-center justify-center font-bold uppercase tracking-[0.05em] [font-stretch:87.5%] outline-0 hover:no-underline",
+    "mark isolate inline-flex max-w-full [overflow-wrap:anywhere] items-center justify-center font-bold uppercase tracking-[0.05em] [font-stretch:87.5%] outline-0 hover:no-underline",
     "*:[svg]:-mx-0.5 *:[svg]:shrink-0 *:[svg]:self-center",
     "*:data-[slot=loader]:-mx-0.5 *:data-[slot=loader]:shrink-0 *:data-[slot=loader]:self-center",
     "forced-colors:border-[ButtonBorder] disabled:forced-colors:text-[GrayText]",
@@ -20,7 +20,7 @@ export const buttonStyles = tv({
   variants: {
     intent: {
       primary:
-        "[--mark-fill:var(--primary)] [--mark-hover:var(--wash-red)] [--mark-ink:var(--primary-ink)] [--mark-line:var(--primary)] [--mark-on-fill:var(--primary-fg)] [--mark-weight:3px]",
+        "primary-mark [--mark-fill:var(--primary)] [--mark-hover:var(--wash-red)] [--mark-ink:var(--primary-ink)] [--mark-line:var(--primary)] [--mark-on-fill:var(--primary-fg)] [--mark-weight:3px]",
       secondary:
         "[--mark-hover:var(--secondary)] [--mark-ink:var(--secondary-fg)] [--mark-line:var(--fg)] [--mark-rest:var(--secondary)]",
       warning:

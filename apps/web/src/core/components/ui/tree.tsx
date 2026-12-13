@@ -37,7 +37,7 @@ const TreeItem = <T extends object>({ className, ...props }: TreeItemProps<T>) =
       className={cx(
         [
           "shrink-0 rounded-none px-2 py-1.5 pe-2",
-          "group/ink-bar group/tree-item relative flex select-none outline-hidden",
+          "command-row group/ink-bar group/tree-item relative flex select-none outline-hidden",
           // Hover and keyboard focus: the ink bar.
           "data-[hovered]:bg-accent data-[hovered]:text-accent-fg",
           "[[data-demo=hover]_&]:bg-accent [[data-demo=hover]_&]:text-accent-fg",
@@ -45,7 +45,7 @@ const TreeItem = <T extends object>({ className, ...props }: TreeItemProps<T>) =
           "[[data-demo=pressed]_&]:bg-accent [[data-demo=pressed]_&]:text-accent-fg",
           // Focus: the world's bracket, two 3px arms at each side, drawn
           // inside the row.
-          "bracket after:inset-0",
+          "bracket after:inset-0 after:border-current",
           // Selected: the ink bar and the red foot.
           "data-[selected]:bg-accent data-[selected]:text-accent-fg",
           "data-[selected]:shadow-[inset_0_-4px_0_var(--primary)]",
@@ -77,7 +77,7 @@ const TreeContent = ({ className, children, ...props }: TreeContentProps) => {
       {(values) => (
         <div
           className={cn(
-            "relative flex w-full min-w-0 items-center gap-x-1 truncate text-sm/6",
+            "relative flex w-full min-w-0 items-center gap-x-1 [overflow-wrap:anywhere] text-sm/6",
             className
           )}
         >

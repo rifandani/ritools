@@ -87,12 +87,10 @@ const ModalContent = ({
             ? "**:data-[slot=dialog-body]:min-h-[calc(var(--visual-viewport-height)-var(--visual-viewport-vertical-padding)-var(--dialog-header-height)-var(--dialog-footer-height))] sm:[--visual-viewport-vertical-padding:16px]"
             : "sm:[--visual-viewport-vertical-padding:32px]",
           // White stock with a 2px rule. No shadow, no ring, no radius.
-          "border-rule relative overflow-hidden border-2 bg-overlay text-overlay-fg",
+          "print-plate border-rule relative border-2 bg-overlay text-overlay-fg",
           sizes[size],
-          // The panel slams in on the slash angle and shows where it came from.
-          isFullscreen
-            ? "[--slam-y:40px] [--slam-r:calc(var(--angle-tilt)*-1)]"
-            : "[--slam-y:32px] [--slam-r:calc(var(--angle-slash)*-1)]",
+          // The frame enters from its anchored edge.
+          "[--slam-y:6px]",
           "entering:animate-note-slam exiting:animate-note-unpin",
           className
         )}

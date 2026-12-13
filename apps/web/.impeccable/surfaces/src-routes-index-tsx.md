@@ -39,7 +39,7 @@ The Easel example is a small print of the editor. Its file bar shows two File Ta
 
 ## Direction contract
 
-The hero and its 3px closing rule lead into two separate groups. Tools have closed 2px frames, card-stock bodies, and black nameplates with a cut lower-right edge. Their Ransom names print on the ink ground. Editors use three rows with shared rules, ink preview fields, transparent copy areas, and paper-ground Ransom names.
+The level title on inverse stock, its 4px red backing and its 3px closing rule lead into two separate groups. Tools have closed 2px frames, card-stock bodies, and black nameplates with a cut lower-right edge. Their Ransom names print on the ink ground. Editors use three rows with shared rules, ink preview fields, transparent copy areas, and paper-ground Ransom names.
 
 The promise, facts, and action stay together in reading order. Each name remains part of the existing Ransom system. This surface adds no shipping raster assets, shadows, rounded corners, or system tokens.
 
@@ -71,7 +71,7 @@ Compared with `apps/web/DESIGN.md` and `src/core/styles/globals.css`:
 - Frames use `--rule`: ink on paper in light mode, paper on carbon in dark mode.
 - Tool bodies use `--card`: White Stock (`#FFFFFF`) in light mode and Carbon Raised (`#1F1E1C`) in dark mode. Editor copy shows the page ground through its transparent body. Previews use the existing `.ground-ink` role with paper documents, a red selected table cell, and red PDF marks.
 - Facts and counts use `--muted-fg`: `#57534B` in light mode and `#ADA89D` in dark mode.
-- Nameplates use the existing `.ground-ink` role. Ransom chips retain the existing faces, colors, cuts, and motion.
+- Nameplates use the existing `.ground-ink` role. Ransom chips use the shared seeded accent and a common backing on short words.
 - Actions use `buttonStyles({ size: "md" })`. The catalog adds the 44px minimum height and local width rules without changing the shared control.
 - The hero rule retains `animate-rule-print`. Existing reduced-motion rules hold the composed state. The catalog adds no animation.
 
@@ -112,4 +112,4 @@ The Editor heading now shares the Tools heading size and 16px content gap. The r
 
 ## Pre-existing documentation drift
 
-The global `DESIGN.md` Tool Catalog section still describes the former shared proof sheet and closing note band. `.impeccable/design.json` also retains the former stamp motion description. `PRODUCT.md` still lists Quill as planned, while the current catalog source includes it. These files are preserved because this task changes one surface within the existing system. This brief records the current home surface without confirming those older descriptions.
+The global `DESIGN.md` Tool Catalog section now describes the separate Tool and Editor groups. `.impeccable/design.json` also retains the former stamp motion description. `PRODUCT.md` still lists Quill as planned, while the current catalog source includes it. These files are preserved because this task changes one surface within the existing system. This brief records the current home surface without confirming those older descriptions.
