@@ -1429,3 +1429,60 @@
     }
   }
 }
+
+@layer components {
+  /* A wedge tracks the pointer. An independent inset outline tracks keys. */
+  .command-row:not([data-disabled]):is(
+      [data-hovered],
+      [data-focused],
+      [data-pressed],
+      [data-demo="hover"] *,
+      [data-demo="focus"] *
+    )::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    top: calc(50% - 14px);
+    height: 28px;
+    inset-inline-start: 0;
+    width: 4px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    animation: cursor-in var(--motion-cursor) ease-out;
+  }
+
+  @keyframes cursor-in {
+    from {
+      transform: translateX(-2px);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  .command-row:is([data-focus-visible], :focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  .command-row[data-selected]:not([data-disabled]) {
+    box-shadow: inset 0 -3px 0 var(--primary);
+  }
+
+  .rail-command::before {
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  [data-slot="current-indicator"],
+  [data-slot="selected-indicator"] {
+    clip-path: polygon(1.15px 0, 100% 0, calc(100% - 1.15px) 100%, 0 100%);
+  }
+
+  @media (pointer: coarse) {
+    .command-row,
+    .rail-command,
+    [data-slot="navbar-item"] {
+      min-block-size: 44px;
+    }
+  }
+}

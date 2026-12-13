@@ -78,7 +78,7 @@ const PaginationItem = ({
           intent: intent ?? "plain",
           className: cn(
             // The one numerals face, in a fixed column.
-            "num touch-target shrink-0 justify-center font-semibold tracking-[0.02em] [font-stretch:75%]",
+            "num touch-target shrink-0 after:inset-0 after:border-current justify-center font-semibold tracking-[0.02em] [font-stretch:75%]",
             "[--mark-line:transparent] [--mark-weight:0px] [--mark-hover-line:var(--fg)]",
             cellSizes[size] ?? "w-9 sm:w-8",
             className

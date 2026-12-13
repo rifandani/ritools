@@ -248,7 +248,7 @@ const NavbarItem = ({ className, isCurrent, ...props }: NavbarItemProps) => {
               data-slot="current-indicator"
               layoutId="current-indicator"
               transition={
-                reduceMotion ? { duration: 0 } : { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+                reduceMotion ? { duration: 0 } : { duration: 0.08, ease: [0.16, 1, 0.3, 1] }
               }
               className={twJoin(
                 "pointer-events-none absolute bg-fg forced-colors:bg-[CanvasText]",
@@ -353,7 +353,7 @@ const NavbarLabel = ({ className, ...props }: React.ComponentProps<"span">) => {
   return (
     <span
       data-slot="navbar-label"
-      className={twJoin("col-start-2 row-start-1 truncate", className)}
+      className={twJoin("col-start-2 row-start-1 min-w-0 [overflow-wrap:anywhere]", className)}
       {...props}
     />
   )

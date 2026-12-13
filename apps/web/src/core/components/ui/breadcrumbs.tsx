@@ -50,7 +50,7 @@ const BreadcrumbsItem = ({
 
   return (
     <Breadcrumb
-      className={cx("flex items-center gap-1.5 text-sm", className)}
+      className={cx("flex min-w-0 items-center gap-1.5 text-sm [overflow-wrap:anywhere]", className)}
       data-slot="breadcrumb-item"
       {...props}
     >

@@ -117,7 +117,7 @@ export function DisclosurePanel({ className, ...props }: DisclosurePanelProps) {
     <PrimitiveDisclosurePanel
       data-slot="disclosure-panel"
       className={cx(
-        "h-(--disclosure-panel-height) overflow-clip text-sm/6 transition-[height] duration-200",
+        "h-(--disclosure-panel-height) overflow-clip text-sm/6",
         className
       )}
     >

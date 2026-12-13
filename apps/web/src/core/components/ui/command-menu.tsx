@@ -194,7 +194,7 @@ const CommandMenuSection = <T extends object>({
       {...props}
     >
       {"label" in props && (
-        <Header className="col-span-full mb-1 block min-w-(--trigger-width) truncate px-2.5 font-bold text-muted-fg text-xs/4 uppercase tracking-[0.08em] [font-stretch:87.5%]">
+        <Header className="col-span-full mb-1 block min-w-(--trigger-width) [overflow-wrap:anywhere] px-2.5 font-bold text-muted-fg text-xs/4 uppercase tracking-[0.08em] [font-stretch:87.5%]">
           {props.label}
         </Header>
       )}
