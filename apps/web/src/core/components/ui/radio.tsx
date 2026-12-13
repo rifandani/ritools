@@ -54,17 +54,16 @@ export function RadioField({ className, ...props }: RadioFieldProps) {
  */
 const radioStyles = tv({
   slots: {
-    root: "bracket group relative col-span-full inline-flex gap-x-3 outline-hidden disabled:cursor-not-allowed",
+    root: "choice-control bracket group relative col-span-full inline-flex gap-x-3 outline-hidden disabled:cursor-not-allowed",
     indicator: [
       "relative col-start-1 row-start-1 mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-input bg-(--control-bg,transparent) sm:mt-0.75 sm:size-4.5",
-      "transition-[background-color,border-color] duration-90 ease-out",
       "group-hover:border-fg in-data-[demo=hover]:border-fg in-data-[demo=focus]:border-fg",
       "group-pressed:border-fg group-pressed:bg-fg in-data-[demo=pressed]:border-fg in-data-[demo=pressed]:bg-fg",
       "before:size-1.5 before:bg-transparent before:content-['']",
       "forced-colors:border-[ButtonText]",
     ],
     label:
-      "font-normal decoration-2 decoration-muted-fg group-disabled:line-through",
+      "[overflow-wrap:anywhere] font-normal decoration-2 decoration-muted-fg group-disabled:line-through",
   },
   variants: {
     isSelected: {

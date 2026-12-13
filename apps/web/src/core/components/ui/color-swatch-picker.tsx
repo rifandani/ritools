@@ -35,8 +35,7 @@ export function ColorSwatchPickerItem({
   return (
     <PrimitiveColorSwatchPickerItem
       className={cx(
-        "group/item bracket relative size-(--default-item-size,--spacing(10)) shrink-0 rounded-none border-2 border-input p-1 outline-hidden",
-        "transition-[border-color,background-color,translate] duration-90 ease-out",
+        "group/item touch-target bracket relative size-(--default-item-size,--spacing(10)) shrink-0 rounded-none border-2 border-input p-1 outline-hidden",
         "hover:border-fg hover:inset-ring-2 hover:inset-ring-fg",
         "in-data-[demo=hover]:border-fg in-data-[demo=hover]:inset-ring-2 in-data-[demo=hover]:inset-ring-fg",
         "pressed:translate-y-px pressed:bg-fg",

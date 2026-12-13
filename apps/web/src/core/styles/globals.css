@@ -1375,3 +1375,57 @@
     }
   }
 }
+
+@layer components {
+  /* The active edge sits inside the well. The bracket stays outside. */
+  .well:where(
+      :hover,
+      :focus-within,
+      [data-demo="hover"] *,
+      [data-demo="focus"] *
+    ):not(
+      [data-invalid] *,
+      [data-disabled] *,
+      :has(:disabled, [aria-invalid="true"])
+    )::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: auto auto -2px -2px;
+    width: min(32%, 4rem);
+    height: 4px;
+    background: var(--primary);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.15px) 100%, 0 100%);
+    transform-origin: left;
+    animation: rule-print var(--motion-cursor) ease-out;
+  }
+
+  .choice-control:not([data-disabled], [data-invalid]):is(
+      [data-hovered],
+      [data-focus-visible]
+    )
+    [data-slot="indicator"] {
+    outline: 2px solid var(--fg);
+    outline-offset: 1px;
+  }
+
+  .choice-control[data-selected]:not([data-disabled], [data-invalid])
+    [data-slot="control-label"] {
+    font-weight: 700;
+    text-decoration: underline 2px var(--primary);
+    text-underline-offset: 0.2em;
+  }
+
+  @media (pointer: coarse) {
+    .choice-control,
+    .well > :is(button, input, select) {
+      min-block-size: 44px;
+    }
+
+    .choice-control {
+      align-content: center;
+      align-items: center;
+      min-inline-size: 44px;
+    }
+  }
+}

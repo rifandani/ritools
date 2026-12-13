@@ -22,7 +22,6 @@ export function DropZone({ className, ...props }: DropZoneProps) {
       className={composeRenderProps(className, (className, { isDropTarget }) =>
         cn(
           "bracket relative flex min-h-44 flex-col items-center justify-center gap-y-3 border-2 border-input p-6 text-center",
-          "transition-[background-color,border-color,box-shadow,color] duration-90 ease-out",
           "data-hovered:border-fg in-data-[demo=hover]:border-fg",
           "data-invalid:border-danger data-invalid:shadow-[inset_0_0_0_2px_var(--danger)]",
           "in-data-[demo=pressed]:border-fg in-data-[demo=pressed]:bg-fg in-data-[demo=pressed]:text-bg in-data-[demo=pressed]:shadow-none in-data-[demo=pressed]:[--muted-fg:var(--bg)]",

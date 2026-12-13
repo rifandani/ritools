@@ -21,9 +21,8 @@ export function ColorThumb({ className, ...props }: ColorThumbProps) {
         backgroundColor: isDisabled ? undefined : defaultStyle.backgroundColor,
       })}
       className={cx(
-        "bracket top-1/2 left-1/2 size-5 rounded-none border-[3px] border-fg bg-bg outline-hidden",
+        "touch-target bracket top-1/2 left-1/2 size-5 rounded-none border-[3px] border-fg bg-bg outline-hidden",
         "shadow-[0_0_0_1px_var(--bg)]",
-        "transition-[border-width,box-shadow,background-color,opacity] duration-90 ease-out",
         "hover:inset-ring-2 hover:inset-ring-fg",
         "in-data-[demo=hover]:inset-ring-2 in-data-[demo=hover]:inset-ring-fg",
         "dragging:border-[6px] in-data-[demo=pressed]:border-[6px]",

@@ -28,7 +28,7 @@ interface InputProps extends PrimitiveInputProps {
 function NumberInput({ className, ...props }: InputProps) {
   return (
     // Two 44px steppers (36px from sm) sit inside the well's 2px rule.
-    <InputGroup className="[--input-gutter-end:--spacing(21)]">
+    <InputGroup className="[--input-gutter-end:--spacing(21)] pointer-coarse:[--input-gutter-end:--spacing(23)]">
       {/* The value is a number: the one numerals face, tabular. */}
       <Input className={cx("num", className)} {...props} />
       <div data-slot="text" className="pointer-events-auto end-0.5 top-0.5! bottom-0.5! h-auto!">
@@ -52,7 +52,7 @@ const StepperButton = ({ slot, className, ...props }: StepperButtonProps) => {
   return (
     <Button
       className={cx(
-        "inline-grid min-w-11 place-content-center text-muted-fg outline-hidden sm:min-w-9",
+        "inline-grid min-w-11 place-content-center text-muted-fg outline-hidden sm:min-w-9 pointer-coarse:min-w-11",
         "hover:text-fg pressed:bg-fg pressed:text-bg",
         "*:data-[slot=stepper-icon]:size-5 sm:*:data-[slot=stepper-icon]:size-4",
         "disabled:cursor-not-allowed disabled:text-muted-fg/45",

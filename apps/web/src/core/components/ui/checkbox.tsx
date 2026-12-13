@@ -57,17 +57,16 @@ export function CheckboxField({ className, ...props }: CheckboxFieldProps) {
  */
 const checkboxStyles = tv({
   slots: {
-    root: "bracket group relative col-span-full inline-flex gap-x-3 outline-hidden disabled:cursor-not-allowed",
+    root: "choice-control bracket group relative col-span-full inline-flex gap-x-3 outline-hidden disabled:cursor-not-allowed",
     indicator: [
       "relative col-start-1 row-start-1 flex size-5 shrink-0 items-center justify-center border-2 border-input bg-(--control-bg,transparent) text-bg sm:size-4.5",
-      "transition-[background-color,border-color] duration-90 ease-out",
       "group-hover:border-fg in-data-[demo=hover]:border-fg in-data-[demo=focus]:border-fg",
       "group-pressed:border-fg group-pressed:bg-fg in-data-[demo=pressed]:border-fg in-data-[demo=pressed]:bg-fg",
       "*:size-3.5 sm:*:size-3",
       "forced-colors:border-[ButtonText]",
     ],
     label:
-      "col-start-2 row-start-1 font-normal decoration-2 decoration-muted-fg group-disabled:line-through",
+      "col-start-2 row-start-1 [overflow-wrap:anywhere] font-normal decoration-2 decoration-muted-fg group-disabled:line-through",
   },
   variants: {
     isSelected: {

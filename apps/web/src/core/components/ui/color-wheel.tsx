@@ -24,7 +24,6 @@ export function ColorWheel({ className, ...props }: ColorWheelProps) {
       data-slot="color-wheel"
       className={cn(
         "group/wheel relative inline-flex rounded-none border-2 border-input p-1",
-        "transition-[border-color,opacity] duration-90 ease-out",
         "hover:border-fg has-[:focus-visible]:border-fg",
         "in-data-[demo=hover]:border-fg",
         "has-data-[disabled]:cursor-not-allowed has-data-[disabled]:border-[color-mix(in_oklab,var(--input)_40%,var(--bg))]",
