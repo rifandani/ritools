@@ -102,7 +102,7 @@ export function BarChart({
 
   return (
     <Chart config={config} data={data} dataKey={dataKey} layout={layout} {...props}>
-      {({ chartId, onLegendSelect, reduceMotion, selectedLegend }) => (
+      {({ chartId, onLegendSelect, selectedLegend }) => (
         <BarChartPrimitive
           barCategoryGap={barCategoryGap}
           barGap={barGap}
@@ -164,7 +164,7 @@ export function BarChart({
                     dataKey={category}
                     fill={chartProofFill(chartId, index, color)}
                     fillOpacity={isDimmed ? 0.1 : 1}
-                    isAnimationActive={!reduceMotion}
+                    isAnimationActive={false}
                     key={category}
                     name={category}
                     onClick={(_item, _number, event) => {

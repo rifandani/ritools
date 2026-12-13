@@ -100,7 +100,7 @@ export function AreaChart({
 
   return (
     <Chart config={config} data={data} dataKey={dataKey} {...props}>
-      {({ chartId, reduceMotion, selectedLegend }) => (
+      {({ chartId, selectedLegend }) => (
         <AreaChartPrimitive
           data={data}
           margin={{
@@ -185,7 +185,7 @@ export function AreaChart({
                     dot={false}
                     fill={fill}
                     fillOpacity={isDimmed ? 0.08 : fillType === "solid" ? 0.16 : proofOpacity}
-                    isAnimationActive={!reduceMotion}
+                    isAnimationActive={false}
                     key={category}
                     name={category}
                     stackId={stacked ? "stack" : undefined}

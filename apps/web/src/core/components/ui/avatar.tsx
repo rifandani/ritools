@@ -56,7 +56,7 @@ export function Avatar({
         size === "7xl" && "[--avatar-size:--spacing(32)]",
         size === "8xl" && "[--avatar-size:--spacing(36)]",
         size === "9xl" && "[--avatar-size:--spacing(42)]",
-        isSquare ? "rounded-none" : "rounded-full",
+        isSquare ? "rounded-none border-b-[3px]" : "rounded-full",
         className
       )}
     >

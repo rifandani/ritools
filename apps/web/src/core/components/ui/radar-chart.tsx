@@ -99,7 +99,7 @@ export function RadarChart({
       layout="radial"
       {...props}
     >
-      {({ chartId, reduceMotion, selectedLegend }) => (
+      {({ chartId, selectedLegend }) => (
         <RadarChartPrimitive data={data} outerRadius={isMobile ? "62%" : "72%"} {...chartProps}>
           <ChartProofDefs colors={seriesColors} id={chartId} />
           <PolarGrid stroke="var(--border)" strokeWidth={2} {...polarGridProps} />
@@ -133,7 +133,7 @@ export function RadarChart({
                 dataKey={item.dataKey}
                 fill={chartProofFill(chartId, index, color)}
                 fillOpacity={isDimmed ? 0.04 : fillOpacity}
-                isAnimationActive={!reduceMotion}
+                isAnimationActive={false}
                 key={item.dataKey}
                 name={item.name ?? item.dataKey}
                 stroke={color}

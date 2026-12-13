@@ -272,7 +272,7 @@ const TableRow = <T extends object>({
             "data-[selected]:bg-accent data-[selected]:text-accent-fg",
             // Focus: the world's bracket, two 3px arms at each side, drawn
             // inside the row so it never crosses the rows above and below.
-            "bracket after:inset-0",
+            "bracket after:inset-0 after:border-current",
             // Disabled: muted ink. The strike belongs to the control itself.
             "data-[disabled]:text-muted-fg",
             "[[data-demo=disabled]_&]:text-muted-fg",

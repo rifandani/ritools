@@ -1505,3 +1505,44 @@
     box-shadow: inset -2px 0 0 var(--rule);
   }
 }
+
+@layer components {
+  [data-slot="calendar-header"]::after,
+  [data-slot="card-header"]::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    background: var(--primary);
+    clip-path: polygon(1.15px 0, 100% 0, calc(100% - 1.15px) 100%, 0 100%);
+    height: 4px;
+    width: 2.75rem;
+  }
+
+  [data-slot="card-header"]::before {
+    inset: calc(-1 * var(--gutter)) auto auto var(--gutter);
+  }
+
+  [data-slot="calendar-header"]::after {
+    inset: auto auto -2px 0;
+  }
+
+  [data-slot="table-row"]:is([data-hovered], [data-selected], [data-pressed])
+    > [data-slot="table-cell"]:first-child {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 3px 60%;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+}
+
+/* Legend buttons are native elements. They do not set React Aria state attributes. */
+[data-chart] :focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+
+[data-chart] button:focus-visible {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  outline-color: currentColor;
+}

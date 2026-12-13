@@ -673,7 +673,7 @@ const ChartTooltipContent = <TValue extends ValueType, TName extends NameType>({
 
           return (
             <div
-              key={key}
+              key={`${key}-${item.name ?? item.dataKey}-${index}`}
               className={cn(
                 "flex w-full flex-wrap items-stretch gap-2 *:[svg]:text-muted-fg",
                 indicator === "dot" && "items-center *:[svg]:size-2.5",
@@ -803,9 +803,8 @@ const ChartLegendContent = ({
             className={cn(
               // A row mark: rest is bare, hover and focus put the solid ink bar
               // behind it, and selected keeps the bar and takes the red foot.
-              "text-muted-fg relative flex min-h-8 cursor-default items-center gap-2 rounded-none px-2 py-1 text-xs select-none outline-hidden",
+              "text-muted-fg relative flex min-h-8 pointer-coarse:min-h-11 cursor-default items-center gap-2 rounded-none px-2 py-1 text-xs select-none outline-hidden",
               "hover:bg-accent hover:text-accent-fg",
-              "focus-visible:bg-accent focus-visible:text-accent-fg",
               "data-[selected]:bg-accent data-[selected]:text-accent-fg data-[selected]:font-bold",
               "data-[selected]:shadow-[inset_0_-4px_0_var(--red)]"
             )}

@@ -97,7 +97,7 @@ export function LeaderboardItem({
       >
         {(values) => (
           <>
-            <span className="relative z-2 flex items-baseline justify-between gap-3 font-medium">
+            <span className="relative z-2 flex flex-wrap items-baseline justify-between gap-x-3 [overflow-wrap:anywhere] font-medium">
               {typeof children === "function" ? children(values) : children}
             </span>
             <span aria-hidden className="relative mt-1 block h-1 w-full">

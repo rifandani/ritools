@@ -5,7 +5,7 @@ import { tv } from "tailwind-variants"
 export const badgeStyles = tv({
   base: [
     // A printed stamp: square, a 2px rule, the label voice.
-    "inline-flex items-center gap-x-1.5 rounded-none border-2 px-2 py-0.5 text-xs/5 font-bold uppercase tracking-[0.05em] [font-stretch:87.5%]",
+    "inline-flex max-w-full [overflow-wrap:anywhere] items-center gap-x-1.5 rounded-none border-2 px-2 py-0.5 text-xs/5 font-bold uppercase tracking-[0.05em] [font-stretch:87.5%]",
     // The stamp keeps its intent colors in every row state. A hovered or
     // selected row prints a bar, but the stamp never borrows the bar's
     // foreground: its own border, wash, and words stay on.
@@ -32,7 +32,7 @@ export const badgeStyles = tv({
       // The round seal: a fixed square plate with a round edge, holding one
       // mark. It stays opt-in; the stamp is square by default.
       true: "size-7 rounded-full justify-center p-0 text-[0.6875rem]/4",
-      false: "rounded-none",
+      false: "rounded-none border-s-4",
     },
   },
   defaultVariants: {

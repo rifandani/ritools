@@ -25,7 +25,7 @@ export function CardHeader({ className, title, description, children, ...props }
     <div
       data-slot="card-header"
       className={cn(
-        "grid auto-rows-min grid-rows-[auto_auto] items-start gap-1 px-(--gutter) has-data-[slot=card-action]:grid-cols-[1fr_auto]",
+        "relative grid auto-rows-min grid-rows-[auto_auto] [overflow-wrap:anywhere] items-start gap-1 px-(--gutter) has-data-[slot=card-action]:grid-cols-[minmax(0,1fr)_auto]",
         className
       )}
       {...props}
